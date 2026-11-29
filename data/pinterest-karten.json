@@ -252,6 +252,30 @@
    "ab": "2026-12-10",
    "pinnwand": "pasta-nudelgerichte",
    "art": "zweiter Pin"
+  },
+  {
+   "slug": "cremiger-paprika-haehnchen-orzo-auflauf-aus-dem-ofen",
+   "ab": "2026-12-11",
+   "pinnwand": "auflaeufe-hauptgerichte",
+   "art": "erster Pin"
+  },
+  {
+   "slug": "cremige-haehnchen-penne",
+   "ab": "2026-12-11",
+   "pinnwand": "pasta-nudelgerichte",
+   "art": "zweiter Pin"
+  },
+  {
+   "slug": "polnisches-leczo",
+   "ab": "2026-12-11",
+   "pinnwand": "auflaeufe-hauptgerichte",
+   "art": "erster Pin"
+  },
+  {
+   "slug": "cremige-champignon-suppe",
+   "ab": "2026-12-12",
+   "pinnwand": "auflaeufe-hauptgerichte",
+   "art": "erster Pin"
   }
  ]
 }
