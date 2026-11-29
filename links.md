@@ -27,6 +27,7 @@ UGC & Kooperationen mit Marken, die ich wirklich nutze.
 - ![](products/creami-scoop-swirl-platinsilber.jpg) [Ninja CREAMi Scoop & Swirl · Platinsilber](https://sharkninjaamazonde.sjv.io/DWxM3G) – Eismaschine mit 13 Programmen und zwei Behältern, auch für Softeis, Gelato und Milchshakes.
 - ![](products/crushboss-onyx.jpg) [Ninja CrushBOSS 2-in-1 Mixer · Onyx](https://sharkninjaamazonde.sjv.io/Jknzmq) – Standmixer mit 1200 Watt, XL-Becher (2,1 l) und To-go-Becher (710 ml), zerkleinert auch Eis.
 - ![](products/slushi-twist-blau.jpg) [Ninja SLUSHi Twist · Blau](https://sharkninjaamazonde.sjv.io/qWMEvb) – Slush-Eismaschine mit zwei Gefäßen (je 1,42 l) für zwei Eisgetränke gleichzeitig, ganz ohne Eiswürfel.
+- ![](products/autobarista-silber.jpg) [Ninja AutoBarista Kaffeevollautomat · Silber](https://sharkninjaamazonde.sjv.io/QYM4vA) – Kaffeevollautomat mit Mahlwerk und Milchaufschäumer, 10 Getränkeprogramme von Espresso bis Cold Brew.
 
 ### Naughty Nuts
 
