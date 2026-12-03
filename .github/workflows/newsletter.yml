@@ -3,8 +3,10 @@ name: Newsletter
 # Jeden Sonntag 07:30 UTC (Winter 08:30, Sommer 09:30 deutscher Zeit): neue Rezepte seit dem
 # letzten Versand per Brevo an die Newsletter-Liste schicken. Gibt es nichts Neues, geht keine Mail raus.
 on:
-  schedule:
-    - cron: '30 7 * * 0'
+  # Zeitplan pausiert (03.12.2026): Newsletter ist noch nicht eingerichtet, der Sonntagslauf schlug fehl.
+  # Wieder einschalten, sobald Brevo fertig ist:
+  # schedule:
+  #   - cron: '30 7 * * 0'
   workflow_dispatch:
     inputs:
       aktion:
