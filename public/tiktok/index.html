@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://*.tiktokcdn.com https://*.tiktokcdn-eu.com https://*.tiktokcdn-us.com; connect-src https://qwfbzcbcfznctzyoqbky.supabase.co; base-uri 'none'; form-action 'none'">
+  <title>TikTok verbinden – Juka Cooking</title>
+  <link rel="stylesheet" href="verbinden.css">
+</head>
+<body>
+  <main class="box">
+    <header class="kopf">
+      <img src="/profil.jpg" alt="" width="56" height="56">
+      <div>
+        <h1>Juka Cooking</h1>
+        <p class="unter">TikTok-Videos auf juka-cooking.de · <span lang="en">TikTok videos on juka-cooking.de</span></p>
+      </div>
+    </header>
+
+    <section id="start">
+      <p>Hier verbindet die Kontoinhaberin <strong>@juka.cooking</strong> einmalig ihr TikTok-Konto. Danach zeigt juka-cooking.de eine Auswahl ihrer öffentlichen Kochvideos mit Titelbild und Link zum Originalvideo auf TikTok.</p>
+      <p class="en" lang="en">The account owner @juka.cooking connects her TikTok account once. juka-cooking.de then shows a selection of her public cooking videos with cover image and a link to the original video on TikTok.</p>
+      <ul class="rechte">
+        <li><strong>user.info.basic</strong> – Profilname und Profilbild · <span lang="en">display name and avatar</span></li>
+        <li><strong>video.list</strong> – öffentliche Videos (Titel, Titelbild, Link) · <span lang="en">public videos (title, cover, link)</span></li>
+      </ul>
+      <button id="verbinden" type="button" class="knopf">Mit TikTok verbinden · <span lang="en">Continue with TikTok</span></button>
+      <p class="klein">Website-Besucher brauchen kein TikTok-Konto. Die Verbindung kann jederzeit in der TikTok-App unter Einstellungen → Sicherheit → Apps und Dienste getrennt werden.</p>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="ergebnis" hidden>
+      <div class="verbunden">
+        <img id="avatar" alt="" width="48" height="48" hidden>
+        <p><strong>Verbunden · <span lang="en">Connected</span>:</strong> <span id="name"></span></p>
+      </div>
+      <h2>Öffentliche Videos · <span lang="en">Public videos</span></h2>
+      <p class="klein">So erscheinen die Videos auf juka-cooking.de. Ein Klick öffnet das Video auf TikTok.</p>
+      <div id="videos" class="raster"></div>
+      <p><a class="knopf hell" href="/">Zur Website · <span lang="en">Go to website</span></a></p>
+    </section>
+  </main>
+  <footer class="fuss"><a href="/datenschutz.html">Datenschutz</a> · <a href="/nutzungsbedingungen.html">Nutzungsbedingungen</a> · <a href="/impressum.html">Impressum</a></footer>
+  <script src="verbinden.js"></script>
+</body>
+</html>
