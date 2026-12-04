@@ -23,11 +23,11 @@ UGC & Kooperationen mit Marken, die ich wirklich nutze.
 
 - Logo: ![](products/sharkninja-logo.svg)
 - Angebot: ![](products/sharkninja-sales.webp) [SharkNinja Sales](https://link.amazon/B068BOc4e) – Aktion im SharkNinja-Shop auf Amazon.
-- ![](products/crispi-pro-moosgruen.jpg) [Ninja CRISPi PRO XL · Moosgrün](https://sharkninjaamazonde.sjv.io/L0kEnV) – Glas-Heißluftfritteuse mit fünf Programmen und zwei Glasbehältern (5,7 l und 2,3 l).
-- ![](products/creami-scoop-swirl-platinsilber.jpg) [Ninja CREAMi Scoop & Swirl · Platinsilber](https://sharkninjaamazonde.sjv.io/DWxM3G) – Eismaschine mit 13 Programmen und zwei Behältern, auch für Softeis, Gelato und Milchshakes.
-- ![](products/crushboss-onyx.jpg) [Ninja CrushBOSS 2-in-1 Mixer · Onyx](https://sharkninjaamazonde.sjv.io/Jknzmq) – Standmixer mit 1200 Watt, XL-Becher (2,1 l) und To-go-Becher (710 ml), zerkleinert auch Eis.
-- ![](products/slushi-twist-blau.jpg) [Ninja SLUSHi Twist · Blau](https://sharkninjaamazonde.sjv.io/qWMEvb) – Slush-Eismaschine mit zwei Gefäßen (je 1,42 l) für zwei Eisgetränke gleichzeitig, ganz ohne Eiswürfel.
-- ![](products/autobarista-silber.jpg) [Ninja AutoBarista Kaffeevollautomat · Silber](https://sharkninjaamazonde.sjv.io/QYM4vA) – Kaffeevollautomat mit Mahlwerk und Milchaufschäumer, 10 Getränkeprogramme von Espresso bis Cold Brew.
+- ![](products/crispi-pro-stone-gold.jpg) [Ninja CRISPi PRO XL · Stone Gold](https://link.amazon/B0cU79AYM) – Glas-Heißluftfritteuse mit fünf Programmen und zwei Glasbehältern (5,7 l und 2,3 l).
+- ![](products/creami-scoop-swirl-mokka.jpg) [Ninja CREAMi Scoop & Swirl · Mokka](https://link.amazon/B074rDl3K) – Eismaschine mit 13 Programmen und zwei Behältern, auch für Softeis, Gelato und Milchshakes.
+- ![](products/crushboss-onyx.jpg) [Ninja CrushBOSS 2-in-1 Mixer · Onyx](https://link.amazon/B0hXG8sy9) – Standmixer mit 1200 Watt, XL-Becher (2,1 l) und To-go-Becher (710 ml), zerkleinert auch Eis.
+- ![](products/slushi-twist-blau.jpg) [Ninja SLUSHi Twist · Blau](https://link.amazon/B0gmZDwXv) – Slush-Eismaschine mit zwei Gefäßen (je 1,42 l) für zwei Eisgetränke gleichzeitig, ganz ohne Eiswürfel.
+- ![](products/autobarista-silber.jpg) [Ninja AutoBarista Kaffeevollautomat · Silber](https://link.amazon/B0gVckNms) – Kaffeevollautomat mit Mahlwerk und Milchaufschäumer, 10 Getränkeprogramme von Espresso bis Cold Brew.
 
 ### Prozis
 
