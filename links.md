@@ -31,6 +31,7 @@ UGC & Kooperationen mit Marken, die ich wirklich nutze.
 
 ### Prozis
 
+- Logo: ![](products/prozis-logo.svg)
 - Rabattcode: JUKA
 - ![](products/prozis-choconuts-cashew-himbeere.jpg) [ChocoNuts Cashew, Himbeere & weiße Schokolade](https://prozis.com/25MY0) – Nussriegel mit Cashews, Himbeere und weißer Schokolade, 3 × 50 g.
 - ![](products/prozis-protein-waffeln-original.jpg) [Protein-Waffeln Original · 6 Stück](https://prozis.com/25MY5) – Sechs Protein-Waffeln für Frühstück oder Snack zwischendurch.

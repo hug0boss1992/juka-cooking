@@ -107,6 +107,7 @@ h1, h2 { font-family: var(--serif); }
   object-position: left center;
 }
 .partner-logo[src$="/sharkninja-logo.svg"] { width: clamp(5.1rem, 20vw, 8rem); }
+.partner-logo[src$="/prozis-logo.svg"] { width: clamp(5.5rem, 22vw, 8.5rem); }
 .partner-labels { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 0.3rem 0.5rem; }
 .partner-discount {
   display: inline-flex;
