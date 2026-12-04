@@ -29,6 +29,13 @@ UGC & Kooperationen mit Marken, die ich wirklich nutze.
 - ![](products/slushi-twist-blau.jpg) [Ninja SLUSHi Twist · Blau](https://sharkninjaamazonde.sjv.io/qWMEvb) – Slush-Eismaschine mit zwei Gefäßen (je 1,42 l) für zwei Eisgetränke gleichzeitig, ganz ohne Eiswürfel.
 - ![](products/autobarista-silber.jpg) [Ninja AutoBarista Kaffeevollautomat · Silber](https://sharkninjaamazonde.sjv.io/QYM4vA) – Kaffeevollautomat mit Mahlwerk und Milchaufschäumer, 10 Getränkeprogramme von Espresso bis Cold Brew.
 
+### Prozis
+
+- Rabattcode: JUKA
+- ![](products/prozis-choconuts-cashew-himbeere.jpg) [ChocoNuts Cashew, Himbeere & weiße Schokolade](https://prozis.com/25MY0) – Nussriegel mit Cashews, Himbeere und weißer Schokolade, 3 × 50 g.
+- ![](products/prozis-protein-waffeln-original.jpg) [Protein-Waffeln Original · 6 Stück](https://prozis.com/25MY5) – Sechs Protein-Waffeln für Frühstück oder Snack zwischendurch.
+- Shop: [Zum Prozis-Shop](https://prozis.com/25MwN) – Mit dem Code JUKA sparst du 10 %.
+
 ### Naughty Nuts
 
 - Logo: ![](products/naughty-nuts-logo.png)
