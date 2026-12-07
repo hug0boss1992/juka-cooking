@@ -5,7 +5,7 @@
 // Quellen (im Repository): data/rezepte-quelle.json (vollständige Beschreibungen),
 // data/rezepte-korrekturen.json (geprüfte Zubereitung, Einleitung, Tipp) und
 // data/rezepte-rang.json (Reihenfolge nach Beliebtheit, ohne Aufrufzahlen).
-// Ergebnis (wird veröffentlicht): public/rezepte/*.html, rezepte.json, rezepte.css, rezepte.js.
+// Ergebnis (wird veröffentlicht): public/rezepte/*.html, rezepte.json, rezepte.css, rezepte.js, merken.js.
 // Die Startseite liest public/rezepte/rezepte.json für den Bereich „Beliebteste Rezepte“.
 import { existsSync, readFileSync } from 'node:fs';
 import { access, copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -237,7 +237,8 @@ function recipePage(r, all = []) {
           ${related.map((o) => `<li class="rz-card"><a href="${o.slug}.html"><div class="rz-cover"><img src="../${esc(o.image)}" alt="" loading="lazy" decoding="async" width="640" height="800"></div><h3 class="rz-title">${esc(o.title)}</h3></a></li>`).join('\n          ')}
         </ul>
       </section>`;
-  return `${head(pageTitle, description, og)}
+  return `${head(pageTitle, description, `${og}
+  <script src="merken.js" defer></script>`)}
   <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
@@ -272,6 +273,10 @@ function recipePage(r, all = []) {
         <div>
           <h2>Rezept für später merken</h2>
           <p>Speichere das Bild auf Pinterest oder teile den Link dieser Seite – dann findest du das Rezept jederzeit wieder.</p>
+          <div class="rn-save-actions">
+            <a class="rn-save-btn rn-save-pin" href="https://www.pinterest.com/pin/create/button/?${esc(new URLSearchParams({ url, media: pin, description: `${r.title} – Rezept von Justyna` }).toString())}" target="_blank" rel="noopener">Auf Pinterest merken</a>
+            <button class="rn-save-btn rn-save-share" type="button" data-url="${url}" data-title="${esc(r.title)}" hidden>Link teilen</button>
+          </div>
         </div>
       </aside>`}
       ${relatedBox}
@@ -457,7 +462,7 @@ export async function publishRecipes({ drafts = false, target: targetDir = file(
   // Für Startseite und Beitragskarten: nur Rang, keine Aufrufzahlen.
   const summary = recipes.map((r) => ({ slug: r.slug, title: r.title, image: r.image, rank: r.rank, minutes: r.minutes || null, links: r.links }));
   await writeFile(new URL('rezepte.json', target), `${JSON.stringify({ recipes: summary }, null, 2)}\n`);
-  for (const asset of ['rezepte.css', 'rezepte.js']) await copyFile(new URL(`recipe-assets/${asset}`, import.meta.url), new URL(asset, target));
+  for (const asset of ['rezepte.css', 'rezepte.js', 'merken.js']) await copyFile(new URL(`recipe-assets/${asset}`, import.meta.url), new URL(asset, target));
   // pinterestAus: Rezept steht in keinem Feed mehr (sein Pin bleibt bestehen, Pinterest pinnt nicht nach).
   const pinnable = recipes.filter((r) => r.automatischAm && !r.entwurf && !r.pinterestAus);
   // Freigeschaltete Rezeptkarten: Datum erreicht (Berliner Zeit) und Bild vorhanden
