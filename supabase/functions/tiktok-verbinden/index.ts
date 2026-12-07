@@ -40,7 +40,7 @@ Deno.serve(async (req) => {
   if (body.aktion === 'start') {
     const state = crypto.randomUUID();
     const url = new URL('https://www.tiktok.com/v2/auth/authorize/');
-    url.search = new URLSearchParams({ client_key: key, scope: 'user.info.basic,video.list', response_type: 'code', redirect_uri: REDIRECT, state }).toString();
+    url.search = new URLSearchParams({ client_key: key, scope: 'user.info.basic,video.list', response_type: 'code', redirect_uri: REDIRECT, state, disable_auto_auth: '1' }).toString();
     return answer(200, { ok: true, url: url.toString(), state });
   }
 
