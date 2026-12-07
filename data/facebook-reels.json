@@ -1,0 +1,359 @@
+{
+  "_hinweis": "Zuordnung Facebook-Reel → Rezept für scripts/fb-rezept-kommentare.mjs. „anfang“ = erste Zeile des Reel-Texts. Neu erzeugen mit: node scripts/fb-rezept-kommentare.mjs zuordnung",
+  "reels": [
+    {
+      "nr": "02",
+      "facebook": null,
+      "anfang": "🥞🌭 Herzhafte Würstchen-Pfannkuchen – so einfach, so schnell und unglaublich lecker! 😍",
+      "rezept": "https://juka-cooking.de/rezepte/herzhafte-wuerstchen-pfannkuchen.html"
+    },
+    {
+      "nr": "03",
+      "facebook": null,
+      "anfang": "🍗🧀 Cremiger Hähnchen-Nudel-Auflauf – einfach & unglaublich lecker! 🤤",
+      "rezept": "https://juka-cooking.de/rezepte/cremiger-haehnchen-nudel-auflauf.html"
+    },
+    {
+      "nr": "04",
+      "facebook": null,
+      "anfang": "🍝✨ Cremige One-Pot Tagliatelle mit Champignons – in nur 15 Minuten fertig!",
+      "rezept": "https://juka-cooking.de/rezepte/cremige-one-pot-tagliatelle-mit-champignons.html"
+    },
+    {
+      "nr": "05",
+      "facebook": null,
+      "anfang": "🥔🧀 Kartoffel-Hackfleisch-Auflauf – cremig, würzig & pures Soulfood! 🤤",
+      "rezept": "https://juka-cooking.de/rezepte/kartoffel-hackfleisch-auflauf.html"
+    },
+    {
+      "nr": "06",
+      "facebook": null,
+      "anfang": "🍽️ Hackbällchen in cremiger Sauce mit Kartoffelpüree 😍",
+      "rezept": "https://juka-cooking.de/rezepte/hackbaellchen-in-cremiger-sauce-mit-kartoffelpueree.html"
+    },
+    {
+      "nr": "07",
+      "facebook": null,
+      "anfang": "🥔🧀 Der cremigste Kartoffelauflauf überhaupt!",
+      "rezept": "https://juka-cooking.de/rezepte/der-cremigste-kartoffelauflauf-ueberhaupt.html"
+    },
+    {
+      "nr": "08",
+      "facebook": null,
+      "anfang": "🌯🧀 Tortilla-Röllchen mit Philadelphia & Wiener Würstchen – schneller Snack aus nur 4 Zutaten!",
+      "rezept": "https://juka-cooking.de/rezepte/tortilla-roellchen-mit-philadelphia-wiener-wuerstchen.html"
+    },
+    {
+      "nr": "09",
+      "facebook": null,
+      "anfang": "🍝 Cremige Hähnchen-Penne – ein Genuss für jeden Tag! 🤍",
+      "rezept": "https://juka-cooking.de/rezepte/cremige-haehnchen-penne.html"
+    },
+    {
+      "nr": "10",
+      "facebook": null,
+      "anfang": "🤤🧀 Ultra cremiger Kartoffel-Brokkoli-Auflauf",
+      "rezept": "https://juka-cooking.de/rezepte/ultra-cremiger-kartoffel-brokkoli-auflauf.html"
+    },
+    {
+      "nr": "11",
+      "facebook": "Do 03.12.2026 12:00",
+      "anfang": "🔥 Kartoffel-Gyros-Auflauf mit Käsekruste – cremiger geht's kaum! 🔥",
+      "rezept": "https://juka-cooking.de/rezepte/kartoffel-gyros-auflauf-mit-kaesekruste.html"
+    },
+    {
+      "nr": "12",
+      "facebook": "Fr 04.12.2026 12:00",
+      "anfang": "🍎 Apfelwaffeln – der Duft des Herbstes aus dem Waffeleisen",
+      "rezept": "https://juka-cooking.de/rezepte/apfelwaffeln.html"
+    },
+    {
+      "nr": "13",
+      "facebook": "Fr 04.12.2026 18:00",
+      "anfang": "15-Minuten Pasta mit Hackfleisch & Paprika 😍🔥",
+      "rezept": "https://juka-cooking.de/rezepte/15-minuten-pasta-mit-hackfleisch-paprika.html"
+    },
+    {
+      "nr": "14",
+      "facebook": "Sa 05.12.2026 12:00",
+      "anfang": "🔥 Diese Kartoffelpfanne macht süchtig!",
+      "rezept": "https://juka-cooking.de/rezepte/cremige-kartoffelpfanne-mit-bacon-champignons.html"
+    },
+    {
+      "nr": "15",
+      "facebook": "So 06.12.2026 12:00",
+      "anfang": "🥦 Pasta trifft Brokkoli – und das Ergebnis ist einfach genial!",
+      "rezept": "https://juka-cooking.de/rezepte/one-pot-brokkoli-pasta.html"
+    },
+    {
+      "nr": "16",
+      "facebook": "So 06.12.2026 18:00",
+      "anfang": "🍄 Diese cremige Champignon-Suppe ist echtes Soulfood!",
+      "rezept": "https://juka-cooking.de/rezepte/cremige-champignon-suppe.html"
+    },
+    {
+      "nr": "17",
+      "facebook": "Mo 07.12.2026 12:00",
+      "anfang": "✨ Cremiger Kartoffel-Brokkoli-Hähnchen-Auflauf ✨",
+      "rezept": "https://juka-cooking.de/rezepte/cremiger-kartoffel-brokkoli-haehnchen-auflauf.html"
+    },
+    {
+      "nr": "18",
+      "facebook": "Di 08.12.2026 12:00",
+      "anfang": "🍝✨ Diese One-Pot-Pasta ist der Inbegriff von Comfort Food!",
+      "rezept": "https://juka-cooking.de/rezepte/one-pot-rigatoni-mit-frischkaese-cheddar.html"
+    },
+    {
+      "nr": "19",
+      "facebook": "Di 08.12.2026 18:00",
+      "anfang": "🍲🧀 Cremiger Paprika-Hähnchen-Orzo-Auflauf aus dem Ofen",
+      "rezept": "https://juka-cooking.de/rezepte/cremiger-paprika-haehnchen-orzo-auflauf-aus-dem-ofen.html"
+    },
+    {
+      "nr": "20",
+      "facebook": "Mi 09.12.2026 12:00",
+      "anfang": "🍝✨ Wenn's schnell gehen soll, aber trotzdem richtig lecker sein muss!",
+      "rezept": "https://juka-cooking.de/rezepte/cremige-fusilli-mit-hackbaellchen-in-tomatensosse.html"
+    },
+    {
+      "nr": "21",
+      "facebook": "Do 10.12.2026 12:00",
+      "anfang": "Dieses Pasta-Rezept sieht nach viel Aufwand aus – ist aber fast schon zu einfach.",
+      "rezept": "https://juka-cooking.de/rezepte/ofen-pasta-mit-schinken-und-kaese-ohne-vorkochen.html"
+    },
+    {
+      "nr": "22",
+      "facebook": "Fr 11.12.2026 12:00",
+      "anfang": "🍤🌶️ Cremige Orzo-Pfanne mit Garnelen & Cabanossi 🌶️🍤",
+      "rezept": "https://juka-cooking.de/rezepte/cremige-orzo-pfanne-mit-garnelen-cabanossi.html"
+    },
+    {
+      "nr": "23",
+      "facebook": "Fr 11.12.2026 18:00",
+      "anfang": "🍫 Saftiger Schoko-Cheesecake-Kuchen 🍰",
+      "rezept": "https://juka-cooking.de/rezepte/saftiger-schoko-cheesecake-kuchen.html"
+    },
+    {
+      "nr": "24",
+      "facebook": "Sa 12.12.2026 12:00",
+      "anfang": "🍲 Nudel-Eintopf mit saftigen Hackfleischbällchen",
+      "rezept": "https://juka-cooking.de/rezepte/nudel-eintopf-mit-saftigen-hackfleischbaellchen.html"
+    },
+    {
+      "nr": "25",
+      "facebook": "So 13.12.2026 12:00",
+      "anfang": "🍅✨ Roasted Bruschetta Pasta mit Burrata ✨🍝",
+      "rezept": "https://juka-cooking.de/rezepte/roasted-bruschetta-pasta-mit-burrata.html"
+    },
+    {
+      "nr": "26",
+      "facebook": "So 13.12.2026 18:00",
+      "anfang": "🍝🧀 ONE POT Orzo Alfredo mit Hähnchen 🧀🍗",
+      "rezept": "https://juka-cooking.de/rezepte/one-pot-orzo-alfredo-mit-haehnchen.html"
+    },
+    {
+      "nr": "27",
+      "facebook": "Mo 14.12.2026 12:00",
+      "anfang": "🥔🧄 Knusprige Garlic-Parmesan Kartoffelringe 🧀✨",
+      "rezept": "https://juka-cooking.de/rezepte/knusprige-garlic-parmesan-kartoffelringe.html"
+    },
+    {
+      "nr": "28",
+      "facebook": "Di 15.12.2026 12:00",
+      "anfang": "Dieses Pasta-Rezept hat absolutes Suchtpotenzial! 🤤🍝",
+      "rezept": "https://juka-cooking.de/rezepte/farfalle-in-cremiger-spinat-speck-sosse.html"
+    },
+    {
+      "nr": "29",
+      "facebook": "Di 15.12.2026 18:00",
+      "anfang": "🧀🌯 Knusprige Tortilla-Schinken-Käse-Rolle aus dem Ofen 🌯🧀",
+      "rezept": "https://juka-cooking.de/rezepte/knusprige-tortilla-schinken-kaese-rolle-aus-dem-ofen.html"
+    },
+    {
+      "nr": "30",
+      "facebook": "Mi 16.12.2026 12:00",
+      "anfang": "🍝✨ Cremige rote Pesto-Nudeln ✨🍝",
+      "rezept": "https://juka-cooking.de/rezepte/cremige-rote-pesto-nudeln.html"
+    },
+    {
+      "nr": "31",
+      "facebook": "Do 17.12.2026 12:00",
+      "anfang": "🍲🔥 Dieser Chorizo-Gnocchi-Auflauf ist pures Comfort Food! 🔥🍲",
+      "rezept": "https://juka-cooking.de/rezepte/chorizo-gnocchi-auflauf.html"
+    },
+    {
+      "nr": "32",
+      "facebook": "Fr 18.12.2026 12:00",
+      "anfang": "🥐✨ So hast du Milchbrötchen noch nie gegessen!",
+      "rezept": "https://juka-cooking.de/rezepte/milchbroetchen-mit-zuckerkruste.html"
+    },
+    {
+      "nr": "33",
+      "facebook": "Fr 18.12.2026 18:00",
+      "anfang": "🥗🇹🇷 Çoban Salatası – Der erfrischende Klassiker aus der türkischen Küche 🇹🇷🥗",
+      "rezept": "https://juka-cooking.de/rezepte/coban-salatas-tuerkischer-bauernsalat.html"
+    },
+    {
+      "nr": "34",
+      "facebook": "Sa 19.12.2026 12:00",
+      "anfang": "🍲✨ Cremiger Reis-Eintopf mit Hackfleischbällchen ✨🍲",
+      "rezept": "https://juka-cooking.de/rezepte/cremiger-reis-eintopf-mit-hackfleischbaellchen.html"
+    },
+    {
+      "nr": "35",
+      "facebook": "So 20.12.2026 12:00",
+      "anfang": "🍓✨ Erdbeer-Schmand-Kuchen – einfach, cremig & unglaublich lecker! ✨🍓",
+      "rezept": "https://juka-cooking.de/rezepte/erdbeer-schmand-kuchen.html"
+    },
+    {
+      "nr": "36",
+      "facebook": "So 20.12.2026 18:00",
+      "anfang": "🍕🥯 Pizza-Bagels in nur 15 Minuten – schnell, einfach & unglaublich lecker! 😍",
+      "rezept": "https://juka-cooking.de/rezepte/pizza-bagels-in-nur-15-minuten.html"
+    },
+    {
+      "nr": "37",
+      "facebook": "Mo 21.12.2026 12:00",
+      "anfang": "Cremige Alfredo-Pasta mit Hähnchen & Champignons",
+      "rezept": "https://juka-cooking.de/rezepte/cremige-alfredo-pasta-mit-haehnchen-champignons.html"
+    },
+    {
+      "nr": "38",
+      "facebook": "Di 22.12.2026 12:00",
+      "anfang": "🌶️🧀 Mini-Paprikas mit Camembert im Speckmantel 🥓",
+      "rezept": "https://juka-cooking.de/rezepte/mini-paprikas-mit-camembert-im-speckmantel.html"
+    },
+    {
+      "nr": "39",
+      "facebook": "Di 22.12.2026 18:00",
+      "anfang": "🌟 DIESE BRÖTCHEN SIND SO WEICH, DASS KEINS ÜBRIG BLEIBT 🌟",
+      "rezept": "https://juka-cooking.de/rezepte/fluffige-butterbroetchen.html"
+    },
+    {
+      "nr": "40",
+      "facebook": "Mi 23.12.2026 12:00",
+      "anfang": "🍅🧀 Cremige Tomaten-Gnocchi mit Mozzarella 😍",
+      "rezept": "https://juka-cooking.de/rezepte/cremige-tomaten-gnocchi-mit-mozzarella.html"
+    },
+    {
+      "nr": "41",
+      "facebook": "Do 24.12.2026 12:00",
+      "anfang": "🧀 Cremiger Kartoffel-Hähnchen-Auflauf 😍",
+      "rezept": "https://juka-cooking.de/rezepte/cremiger-kartoffel-haehnchen-auflauf.html"
+    },
+    {
+      "nr": "42",
+      "facebook": "Fr 25.12.2026 12:00",
+      "anfang": "🤍🍓 No-Bake White Raspberry Dream 🍓🤍",
+      "rezept": "https://juka-cooking.de/rezepte/no-bake-white-raspberry-dream.html"
+    },
+    {
+      "nr": "43",
+      "facebook": "Fr 25.12.2026 18:00",
+      "anfang": "🍄✨ Cremige One-Pot-Orzo-Pfanne mit Champignons & Spinat ✨🍃",
+      "rezept": "https://juka-cooking.de/rezepte/cremige-one-pot-orzo-pfanne-mit-champignons-spinat.html"
+    },
+    {
+      "nr": "44",
+      "facebook": "Sa 26.12.2026 12:00",
+      "anfang": "🥔 Knusprige Mini-Butterkartoffeln mit Knoblauch & Kräutern 😍🧄",
+      "rezept": "https://juka-cooking.de/rezepte/knusprige-mini-butterkartoffeln-mit-knoblauch-kraeutern.html"
+    },
+    {
+      "nr": "45",
+      "facebook": "So 27.12.2026 12:00",
+      "anfang": "🍝🧆 Nudeln mit saftigen Fleischbällchen in cremiger Tomaten-Sahne-Soße 🧆🍝",
+      "rezept": "https://juka-cooking.de/rezepte/nudeln-mit-saftigen-fleischbaellchen-in-cremiger-tomaten-sah.html"
+    },
+    {
+      "nr": "46",
+      "facebook": "So 27.12.2026 18:00",
+      "anfang": "🍫🥜 MAXI KING SCHNITTE – OHNE BACKEN 🤎✨",
+      "rezept": "https://juka-cooking.de/rezepte/maxi-king-schnitte-ohne-backen.html"
+    },
+    {
+      "nr": "47",
+      "facebook": "Mo 28.12.2026 12:00",
+      "anfang": "🍚✨ Der Reis, der jedes Hauptgericht übertrifft ✨😍",
+      "rezept": "https://juka-cooking.de/rezepte/butterreis-mit-geroesteten-suppennudeln.html"
+    },
+    {
+      "nr": "48",
+      "facebook": "Di 29.12.2026 12:00",
+      "anfang": "🥖 Mini-Sandwiches zum Verlieben – 3 schnelle Ideen für Brunch, Gäste & Fingerfood",
+      "rezept": "https://juka-cooking.de/rezepte/mini-sandwiches-3-schnelle-ideen.html"
+    },
+    {
+      "nr": "49",
+      "facebook": "Di 29.12.2026 18:00",
+      "anfang": "✨ Manchmal braucht es kein besonderes Rezept – nur ein Gericht, das nach Zuhause schmeckt. ❤️",
+      "rezept": "https://juka-cooking.de/rezepte/hackbaellchen-in-paprika-sahne-sosse.html"
+    },
+    {
+      "nr": "50",
+      "facebook": "Mi 30.12.2026 12:00",
+      "anfang": "Cremige Hähnchen-Bacon-Tortilla-Pfanne",
+      "rezept": "https://juka-cooking.de/rezepte/cremige-haehnchen-bacon-tortilla-pfanne.html"
+    },
+    {
+      "nr": "51",
+      "facebook": "Do 31.12.2026 12:00",
+      "anfang": "🔥 DIESE OFEN-TOMATENSUPPE SCHMECKT WIE HERBST IM TELLER! 🍅🥣",
+      "rezept": "https://juka-cooking.de/rezepte/ofen-tomatensuppe.html"
+    },
+    {
+      "nr": "52",
+      "facebook": "Fr 01.01.2027 12:00",
+      "anfang": "Mini Cinnamon Roll Cheesecake 🐣🍰",
+      "rezept": "https://juka-cooking.de/rezepte/mini-cinnamon-roll-cheesecake.html"
+    },
+    {
+      "nr": "53",
+      "facebook": "Fr 01.01.2027 18:00",
+      "anfang": "🥗 Cremiger Rucola-Taboulé-Salat 🌿✨",
+      "rezept": "https://juka-cooking.de/rezepte/cremiger-rucola-taboule-salat.html"
+    },
+    {
+      "nr": "54",
+      "facebook": "Sa 02.01.2027 12:00",
+      "anfang": "Cremige One-Pot-Pasta mit Champignons",
+      "rezept": "https://juka-cooking.de/rezepte/cremige-one-pot-pasta-mit-champignons.html"
+    },
+    {
+      "nr": "55",
+      "facebook": "So 03.01.2027 12:00",
+      "anfang": "🍓✨ Knuspriger Beeren-Streuselkuchen ✨🍓",
+      "rezept": "https://juka-cooking.de/rezepte/knuspriger-beeren-streuselkuchen.html"
+    },
+    {
+      "nr": "56",
+      "facebook": "So 03.01.2027 18:00",
+      "anfang": "🔥 DER AUFSTRICH, DEN ICH IMMER WIEDER MACHE!",
+      "rezept": "https://juka-cooking.de/rezepte/thunfisch-ei-aufstrich-mit-butter-baguette.html"
+    },
+    {
+      "nr": "57",
+      "facebook": "Mo 04.01.2027 12:00",
+      "anfang": "🇵🇱🍲 Polnisches Leczo – der schnellste Wohlfühl-Eintopf!",
+      "rezept": "https://juka-cooking.de/rezepte/polnisches-leczo.html"
+    },
+    {
+      "nr": "58",
+      "facebook": "Di 05.01.2027 12:00",
+      "anfang": "🥗✨ Orzo Salat mit Feta & Bacon ✨🥓",
+      "rezept": "https://juka-cooking.de/rezepte/orzo-salat-mit-feta-bacon.html"
+    },
+    {
+      "nr": "59",
+      "facebook": "Di 05.01.2027 18:00",
+      "anfang": "🫐 Faule Knödel (Kluski leniwe) mit hausgemachter Blaubeersauce 🫐",
+      "rezept": "https://juka-cooking.de/rezepte/faule-knoedel-kluski-leniwe-mit-hausgemachter-blaubeersauce.html"
+    },
+    {
+      "nr": "60",
+      "facebook": "Mi 06.01.2027 12:00",
+      "anfang": "Ultra cremige Tomaten-Knoblauch-Pasta",
+      "rezept": "https://juka-cooking.de/rezepte/ultra-cremige-tomaten-knoblauch-pasta.html"
+    }
+  ]
+}
