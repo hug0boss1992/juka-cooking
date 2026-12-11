@@ -32,8 +32,8 @@ UGC & Kooperationen mit Marken, die ich wirklich nutze.
 ### Prozis
 
 - Logo: ![](products/prozis-logo.svg)
-- Rabattcode: JUKA + ADVENT + XMAS
-- Angebot: ![](products/prozis-xmas-mystery-gift.webp) [Prozis Xmas Mystery Gift](https://prozis.com/de/de?ot=AFFDE2356) – Adventskalender-Geschenk bei Bestellungen ab 50 € mit den Codes JUKA + ADVENT + XMAS. Jeden Tag ein neues Angebot.
+- Rabattcode: JUKA + ADVENT + XMAS + GIFT
+- Angebot: ![](products/prozis-xmas-mystery-gift.webp) [Prozis Xmas Mystery Gift](https://prozis.com/de/de?ot=AFFDE2356) – Adventskalender-Geschenk bei Bestellungen ab 50 € mit den Codes JUKA + ADVENT + XMAS + GIFT. Jeden Tag ein neues Angebot.
 - ![](products/prozis-choconuts-cashew-himbeere.jpg) [ChocoNuts Cashew, Himbeere & weiße Schokolade](https://prozis.com/25MY0) – Nussriegel mit Cashews, Himbeere und weißer Schokolade, 3 × 50 g.
 - ![](products/prozis-protein-waffeln-original.jpg) [Protein-Waffeln Original · 6 Stück](https://prozis.com/25MY5) – Sechs Protein-Waffeln für Frühstück oder Snack zwischendurch.
 - Shop: [Zum Prozis-Shop](https://prozis.com/25MwN) – Mit dem Code JUKA sparst du 10 %.
