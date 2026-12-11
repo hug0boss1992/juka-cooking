@@ -156,6 +156,7 @@ h1, h2 { font-family: var(--serif); }
 .partner-product img { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 0.65rem 0 0 0.65rem; background: #fff; }
 .partner-offer { border-color: var(--green); background: #e8ecdf; }
 .partner-offer img { background: #111214; }
+.partner-offer img[src$="/prozis-xmas-mystery-gift.webp"] { background: #ce0718; }
 .partner-product-copy { display: grid; gap: 0.35rem; padding: clamp(0.65rem, 2vw, 1rem); }
 .partner strong { overflow-wrap: anywhere; }
 .partner small, .partner-empty, .partner-shop span { color: var(--muted); font-size: 0.88rem; overflow-wrap: anywhere; }
