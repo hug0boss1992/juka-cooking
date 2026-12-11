@@ -4,7 +4,7 @@ Profile, Kontakte und eigene Seiten kommen unter „Links“. Unter „Partnerli
 
 Ein Produkt mit Bild ergänzen: `- ![](products/produkt.webp) [Produktname](https://example.com/produkt) – Kurzbeschreibung`. Ein Markenlogo bekommt die Zeile `- Logo: ![](products/logo.svg)`. Die Originaldateien gehören nach `public/products/`. Für den Shoplink beginnt die Zeile mit `- Shop:`. Zum Entfernen eines Partners die Überschrift und alle zugehörigen Zeilen löschen.
 
-Eine Angebotskarte beginnt mit `- Angebot:`, gefolgt von Bild und Link wie bei einer Produktkarte. Ein Rabattcode neben „Anzeige“ steht in einer Zeile wie `- Rabattcode: DEIN-CODE`.
+Eine Angebotskarte beginnt mit `- Angebot:`, gefolgt von Bild und Link wie bei einer Produktkarte. Ein Rabattcode neben „Anzeige“ steht in einer Zeile wie `- Rabattcode: DEIN-CODE`, mehrere Codes mit `+` getrennt (`- Rabattcode: JUKA + ADVENT`).
 
 ## Bio
 
@@ -32,7 +32,7 @@ UGC & Kooperationen mit Marken, die ich wirklich nutze.
 ### Prozis
 
 - Logo: ![](products/prozis-logo.svg)
-- Rabattcode: JUKA
+- Rabattcode: JUKA + ADVENT + XMAS
 - Angebot: ![](products/prozis-xmas-mystery-gift.webp) [Prozis Xmas Mystery Gift](https://prozis.com/de/de?ot=AFFDE2356) – Adventskalender-Geschenk bei Bestellungen ab 50 € mit den Codes JUKA + ADVENT + XMAS. Jeden Tag ein neues Angebot.
 - ![](products/prozis-choconuts-cashew-himbeere.jpg) [ChocoNuts Cashew, Himbeere & weiße Schokolade](https://prozis.com/25MY0) – Nussriegel mit Cashews, Himbeere und weißer Schokolade, 3 × 50 g.
 - ![](products/prozis-protein-waffeln-original.jpg) [Protein-Waffeln Original · 6 Stück](https://prozis.com/25MY5) – Sechs Protein-Waffeln für Frühstück oder Snack zwischendurch.

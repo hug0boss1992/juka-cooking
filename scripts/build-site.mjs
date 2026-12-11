@@ -50,11 +50,12 @@ function readContent(source) {
     }
 
     if (section === 'partners' && partner && line.startsWith('- Rabattcode: ')) {
-      const code = line.slice(14);
-      if (!/^[a-z0-9][a-z0-9-]*$/i.test(code) || partner.discountCode) {
-        throw new Error(`links.md, Zeile ${index + 1}: Verwende einmal pro Partner - Rabattcode: DEIN-CODE.`);
+      // Mehrere Codes (z. B. für eine Aktion) mit „ + “ trennen: - Rabattcode: JUKA + ADVENT + XMAS
+      const codes = line.slice(14).split(/\s*\+\s*/);
+      if (!codes.every((code) => /^[a-z0-9][a-z0-9-]*$/i.test(code)) || partner.discountCode) {
+        throw new Error(`links.md, Zeile ${index + 1}: Verwende einmal pro Partner - Rabattcode: DEIN-CODE (mehrere mit +).`);
       }
-      partner.discountCode = code;
+      partner.discountCode = codes;
       continue;
     }
 
@@ -94,7 +95,7 @@ function renderPartners(partners) {
         <summary>
           ${logo ? `<img class="partner-logo" src="${logo}" alt="${label}" decoding="async">` : `<strong>${label}</strong>`}
           <span class="partner-labels">
-            ${discountCode ? `<span class="partner-discount">Rabattcode <strong>${discountCode}</strong></span>` : ''}
+            ${discountCode ? `<span class="partner-discount">${discountCode.length > 1 ? 'Codes' : 'Rabattcode'} <strong>${discountCode.join(' + ')}</strong></span>` : ''}
             <span class="ad">Anzeige</span>
           </span>
           <span class="partner-toggle" aria-hidden="true"></span>
