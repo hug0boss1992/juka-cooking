@@ -330,6 +330,60 @@
    "ab": "2026-12-17",
    "pinnwand": "pasta-nudelgerichte",
    "art": "zweiter Pin"
+  },
+  {
+   "slug": "kartoffel-hackfleisch-auflauf",
+   "ab": "2026-12-18",
+   "pinnwand": "auflaeufe-hauptgerichte",
+   "art": "zweiter Pin"
+  },
+  {
+   "slug": "knusprige-garlic-parmesan-kartoffelringe",
+   "ab": "2026-12-18",
+   "pinnwand": "snacks-fruehstueck",
+   "art": "erster Pin"
+  },
+  {
+   "slug": "roasted-bruschetta-pasta-mit-burrata",
+   "ab": "2026-12-18",
+   "pinnwand": "pasta-nudelgerichte",
+   "art": "erster Pin"
+  },
+  {
+   "slug": "apfelwaffeln",
+   "ab": "2026-12-19",
+   "pinnwand": "kuchen-desserts",
+   "art": "zweiter Pin"
+  },
+  {
+   "slug": "nudel-eintopf-mit-saftigen-hackfleischbaellchen",
+   "ab": "2026-12-19",
+   "pinnwand": "auflaeufe-hauptgerichte",
+   "art": "erster Pin"
+  },
+  {
+   "slug": "das-ultimative-lazy-breakfast",
+   "ab": "2026-12-19",
+   "pinnwand": "snacks-fruehstueck",
+   "art": "zweiter Pin"
+  },
+  {
+   "slug": "cremiger-kartoffel-brokkoli-haehnchen-auflauf",
+   "ab": "2026-12-20",
+   "pinnwand": "auflaeufe-hauptgerichte",
+   "art": "zweiter Pin"
+  },
+  {
+   "slug": "ofen-pasta-mit-schinken-und-kaese-ohne-vorkochen",
+   "ab": "2026-12-20",
+   "pinnwand": "pasta-nudelgerichte",
+   "art": "erster Pin"
+  },
+  {
+   "slug": "milchbroetchen-mit-zuckerkruste",
+   "ab": "2026-12-20",
+   "pinnwand": "snacks-fruehstueck",
+   "art": "erster Pin"
   }
  ]
 }
