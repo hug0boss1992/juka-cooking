@@ -276,6 +276,60 @@
    "ab": "2026-12-12",
    "pinnwand": "auflaeufe-hauptgerichte",
    "art": "erster Pin"
+  },
+  {
+   "slug": "cremige-weihnachtsmarkt-pasta-mit-champignons",
+   "ab": "2026-12-15",
+   "pinnwand": "pasta-nudelgerichte",
+   "art": "zweiter Pin"
+  },
+  {
+   "slug": "crispy-chicken-caesar-wraps",
+   "ab": "2026-12-15",
+   "pinnwand": "auflaeufe-hauptgerichte",
+   "art": "zweiter Pin"
+  },
+  {
+   "slug": "herzhafter-croissant-auflauf-mit-schinken-ei-kaese",
+   "ab": "2026-12-15",
+   "pinnwand": "snacks-fruehstueck",
+   "art": "zweiter Pin"
+  },
+  {
+   "slug": "cremige-gemuese-pasta-mit-haehnchen-burrata",
+   "ab": "2026-12-16",
+   "pinnwand": "pasta-nudelgerichte",
+   "art": "zweiter Pin"
+  },
+  {
+   "slug": "leckere-pesto-kartoffeln-mit-haehnchen-und-kaese-aus-meiner",
+   "ab": "2026-12-16",
+   "pinnwand": "auflaeufe-hauptgerichte",
+   "art": "zweiter Pin"
+  },
+  {
+   "slug": "cremiger-nudel-hackfleisch-auflauf-mit-kaesekruste",
+   "ab": "2026-12-16",
+   "pinnwand": "pasta-nudelgerichte",
+   "art": "zweiter Pin"
+  },
+  {
+   "slug": "schnelle-feierabend-pasta-aus-nur-einem-topf",
+   "ab": "2026-12-17",
+   "pinnwand": "pasta-nudelgerichte",
+   "art": "zweiter Pin"
+  },
+  {
+   "slug": "chorizo-gnocchi-auflauf",
+   "ab": "2026-12-17",
+   "pinnwand": "auflaeufe-hauptgerichte",
+   "art": "erster Pin"
+  },
+  {
+   "slug": "cremiger-nudelauflauf-mit-wiener-wuerstchen-und-wuerziger-cu",
+   "ab": "2026-12-17",
+   "pinnwand": "pasta-nudelgerichte",
+   "art": "zweiter Pin"
   }
  ]
 }
