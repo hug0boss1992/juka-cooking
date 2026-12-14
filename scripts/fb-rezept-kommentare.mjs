@@ -14,6 +14,11 @@
 // Sicherheitsregeln: Kommentiert nur Reels mit dem Hinweis „im ersten Kommentar“, nur wenn die Seite selbst
 // dort noch keinen Rezept-Link kommentiert hat, nur bei genau einem Treffer in der Zuordnung und nur,
 // wenn die Rezeptseite erreichbar ist. Alles andere wird gemeldet (Ausgang 1), nie geraten.
+//
+// Crossposts von Instagram (Justynas eigene Reels, ohne Hinweis im Text): Kommentar nur, wenn die erste
+// Textzeile genau zu einem Instagram-Text in data/rezepte-quelle.json passt und dieses Rezept auf der
+// Website veröffentlicht ist (public/rezepte/rezepte.json). Gibt es (noch) keine Rezeptseite, passiert
+// nichts – der nächste Lauf prüft erneut, solange das Reel jünger als 14 Tage ist.
 
 import { readFile, readdir, writeFile, appendFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
@@ -58,11 +63,37 @@ export function findeRezept(beschreibung, zuordnung) {
   return { url: null, grund: urls.length === 0 ? 'kein Eintrag in der Zuordnung' : `mehrdeutig (${urls.length} Rezepte)` };
 }
 
+// Crossposts: erste Zeile des Instagram-Texts → veröffentlichte Rezeptseite.
+export function crosspostIndex(quelle, rezepte) {
+  const index = [];
+  for (const q of quelle) {
+    const r = rezepte.find((x) => (x.links || []).includes(q.permalink));
+    if (r && q.caption) index.push({ anfang: ersteZeile(q.caption), url: `https://juka-cooking.de/rezepte/${r.slug}.html` });
+  }
+  return index;
+}
+
+export function findeCrosspost(beschreibung, index) {
+  const kopf = normalisiere(ersteZeile(beschreibung));
+  if (kopf.length < 10) return null;
+  const urls = [...new Set(index.filter((e) => normalisiere(e.anfang) === kopf).map((e) => e.url))];
+  return urls.length === 1 ? urls[0] : null;
+}
+
 // Entscheidet für ein Reel, was zu tun ist (reine Logik, ohne Netz).
-export function plane(reel, kommentare, zuordnung) {
+export function plane(reel, kommentare, zuordnung, crossposts = []) {
   const text = reel.description || '';
-  if (!HINWEIS.test(text)) return { aktion: 'nichts', grund: 'kein Hinweis auf ersten Kommentar' };
   const vorhanden = kommentare.some((k) => k.from?.id === PAGE_ID && REZEPT_LINK.test(k.message || ''));
+  if (!HINWEIS.test(text)) {
+    if (vorhanden) return { aktion: 'nichts', grund: 'Rezept-Kommentar schon vorhanden' };
+    // Zuerst Instagram-Quelle, sonst exakt gleiche erste Zeile in data/facebook-reels.json
+    // (dort lassen sich Crossposts auch von Hand einem Rezept zuordnen).
+    const kopf = normalisiere(ersteZeile(text));
+    const vonHand = [...new Set(zuordnung.filter((e) => kopf.length >= 10 && normalisiere(e.anfang) === kopf).map((e) => e.rezept))];
+    const url = findeCrosspost(text, crossposts) || (vonHand.length === 1 ? vonHand[0] : null);
+    if (url) return { aktion: 'kommentieren', url, crosspost: true };
+    return { aktion: 'nichts', grund: 'Crosspost ohne veröffentlichte Rezeptseite' };
+  }
   if (vorhanden) return { aktion: 'nichts', grund: 'Rezept-Kommentar schon vorhanden' };
   const { url, grund } = findeRezept(text, zuordnung);
   if (!url) return { aktion: 'melden', grund };
@@ -112,6 +143,9 @@ async function bericht(zeile) {
 
 async function lauf({ probe }) {
   const zuordnung = JSON.parse(await readFile(MAPPING, 'utf8')).reels;
+  const quelle = JSON.parse(await readFile(new URL('data/rezepte-quelle.json', ROOT), 'utf8'));
+  const rezepte = JSON.parse(await readFile(new URL('public/rezepte/rezepte.json', ROOT), 'utf8')).recipes;
+  const crossposts = crosspostIndex(quelle, rezepte);
   const reels = await neueReels();
   await bericht(`### Facebook-Rezept-Kommentare${probe ? ' (Probelauf)' : ''}\n${reels.length} Reels der letzten ${TAGE_ZURUECK} Tage geprüft.`);
   let probleme = 0;
@@ -120,7 +154,7 @@ async function lauf({ probe }) {
     const link = `https://www.facebook.com/reel/${reel.id}/`;
     let entscheidung;
     try {
-      entscheidung = plane(reel, await kommentareVon(reel.id), zuordnung);
+      entscheidung = plane(reel, await kommentareVon(reel.id), zuordnung, crossposts);
     } catch (e) {
       probleme++;
       await bericht(`- ❌ ${titel} – Kommentare nicht lesbar: ${e.message} (${link})`);
