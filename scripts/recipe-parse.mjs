@@ -14,6 +14,17 @@ const outro = /^[^\p{L}\p{N}]*(?:das ergebnis|ergebnis|tipp|fazit|guten appetit|
 
 const trimDecoration = (text) => text.replace(/^[^\p{L}\p{N}(]+/u, '').replace(/[\s\p{Extended_Pictographic}️‍]+$/u, '').trim();
 
+// Werbung und Hashtags hinter der Zubereitung sind keine Schritte („BLACK FRIDAY IST DA! … Link in der Bio“, „#ad #…“, „@ninja.deutschland“).
+// Entfernt werden nur ganze Werbesätze; steht in derselben Zeile ein echter Schritt, bleibt er erhalten.
+const adSentence = /\bblack\s*friday\b|\bcyber\s*monday\b|\blink\s+in\s+(?:(?:der|meiner|unserer)\s+)?bio\b|\brabatt-?code\b|\baffiliate|\bsolange das angebot\b/iu;
+const onlyTags = /^[^\p{L}\p{N}#@]*(?:[#@][\p{L}\p{N}_.]+[^\p{L}\p{N}#@]*)+$/u;
+function withoutAds(line) {
+  const text = line.replace(/(?:\s+#[\p{L}\p{N}_]+[^\p{L}\p{N}#@]*)+$/u, '');
+  if (onlyTags.test(text)) return '';
+  if (!adSentence.test(text)) return text;
+  return text.split(/(?<=[.!?])\s+/u).filter((sentence) => !adSentence.test(sentence)).join(' ');
+}
+
 function splitItems(block) {
   let items = block
     .split(/\n|•|\s+[-–]\s+(?=\p{Lu}|\d)|\s*\p{Extended_Pictographic}[️‍\p{Extended_Pictographic}]*\s*/u)
@@ -35,7 +46,7 @@ function splitSteps(block) {
   let tip = '';
   for (const raw of parts) {
     const [first, ...rest] = raw.split('\n');
-    const text = trimDecoration(first.replace(bullet, ''));
+    const text = trimDecoration(withoutAds(first).replace(bullet, ''));
     if (!text) continue;
     const tipMatch = /^(?:mein\s+|kleiner\s+)?tipp:?\s*/iu.exec(text);
     if (tipMatch && steps.length) { tip = text.slice(tipMatch[0].length); break; }
