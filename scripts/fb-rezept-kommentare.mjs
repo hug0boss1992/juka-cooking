@@ -10,7 +10,7 @@
 //   node scripts/fb-rezept-kommentare.mjs probe       – zeigt, was passieren würde (postet nichts)
 //   node scripts/fb-rezept-kommentare.mjs             – postet fehlende Kommentare
 //
-// Umgebung: FB_PAGE_TOKEN (Seiten-Zugriffsschlüssel, GitHub-Secret), FB_PAGE_ID (Standard: Juka Cooking).
+// Umgebung: FB_PAGE_TOKEN (Seiten-Zugriffsschlüssel, GitHub-Secret), FB_PAGE_ID (optional, sonst die Seite des Schlüssels).
 // Sicherheitsregeln: Kommentiert nur Reels mit dem Hinweis „im ersten Kommentar“, nur wenn die Seite selbst
 // dort noch keinen Rezept-Link kommentiert hat, nur bei genau einem Treffer in der Zuordnung und nur,
 // wenn die Rezeptseite erreichbar ist. Alles andere wird gemeldet (Ausgang 1), nie geraten.
@@ -26,7 +26,8 @@ import { pathToFileURL } from 'node:url';
 const ROOT = new URL('../', import.meta.url);
 const MAPPING = new URL('data/facebook-reels.json', ROOT);
 const GRAPH = `https://graph.facebook.com/${process.env.FB_GRAPH_VERSION || 'v23.0'}`;
-const PAGE_ID = process.env.FB_PAGE_ID || '61595342722321';
+// Seiten-ID: aus FB_PAGE_ID oder beim Start über den Seiten-Schlüssel ermittelt (`me` = die Seite).
+let PAGE_ID = process.env.FB_PAGE_ID || '';
 const HINWEIS = /im ersten kommentar/i;
 const REZEPT_LINK = /https:\/\/juka-cooking\.de\/rezepte\/[a-z0-9-]+\.html/;
 const TAGE_ZURUECK = 14;
@@ -146,6 +147,7 @@ async function lauf({ probe }) {
   const quelle = JSON.parse(await readFile(new URL('data/rezepte-quelle.json', ROOT), 'utf8'));
   const rezepte = JSON.parse(await readFile(new URL('public/rezepte/rezepte.json', ROOT), 'utf8')).recipes;
   const crossposts = crosspostIndex(quelle, rezepte);
+  if (!PAGE_ID) PAGE_ID = (await graph('me', { fields: 'id' })).id;
   const reels = await neueReels();
   await bericht(`### Facebook-Rezept-Kommentare${probe ? ' (Probelauf)' : ''}\n${reels.length} Reels der letzten ${TAGE_ZURUECK} Tage geprüft.`);
   let probleme = 0;
