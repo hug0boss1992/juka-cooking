@@ -129,6 +129,11 @@ jobs:
             sudo apt-get install -y ffmpeg
           fi
           node scripts/update-tiktok.mjs
+      # Design „schlicht“: frischt die fertig gebauten Seiten nur für die Veröffentlichung auf (nicht ins Repository).
+      # Passt eine Seite nicht, bleibt sie unverändert und es gibt eine Warnung; das Hochladen läuft trotzdem.
+      # Zurück zum alten Aussehen: diesen Schritt entfernen.
+      - name: Seiten auffrischen (Design, direkt vor dem Hochladen)
+        run: node scripts/auffrischen.mjs
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public

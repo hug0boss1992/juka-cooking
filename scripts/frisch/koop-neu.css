@@ -1,0 +1,31 @@
+/* Kooperationsseite im aufgefrischten Stil. Ergänzt styles.css, mediakit.css und schlicht.css. */
+.person .mk-kicker { grid-column: 1 / -1; margin: 0 0 1rem; }
+.person .bio { max-width: 34rem; }
+.koop-zahlen { color: var(--green); font-weight: 700; text-underline-offset: .22em; }
+.koop-faecher { width: 100%; } .koop-unter { margin: .7rem 0 0; text-align: center; color: var(--muted); font-size: .88rem; }
+
+.mk-section { padding-block: clamp(2.2rem, 5vw, 4.2rem); } .mk-section h2 { margin-bottom: 1.4rem; }
+.mk-platforms { gap: clamp(1rem, 2.5vw, 1.8rem); } .mk-platform { padding: clamp(1.1rem, 2.5vw, 1.8rem); border-radius: 1.6rem; background: var(--paper); border: 1px solid #eee7dc; box-shadow: 0 1.8rem 3rem -2.4rem #5d4c3888; }
+.mk-platform h3 { font-size: 1.5rem; } .mk-stats { gap: .8rem; }
+.mk-stat { border: 0; border-radius: 1.1rem; padding: 1.1rem 1.2rem; background: #f6f2e8; } .mk-band .mk-stat { background: var(--paper); box-shadow: 0 1.4rem 2.2rem -1.9rem #5d4c3888; }
+.mk-stat:first-child strong { color: var(--clay); } .mk-stat strong { font-size: clamp(1.5rem, 2.9vw, 2.35rem); font-variant-numeric: tabular-nums; }
+.mk-card { border-radius: 1.25rem; padding: 1.3rem 1.4rem; border-color: #eee7dc; box-shadow: 0 1.5rem 2.4rem -2.1rem #5d4c3888; }
+.mk-bar { height: .7rem; } .js-zahlen .mk-bar-fg { transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); transition: transform 1.1s cubic-bezier(.2, .8, .2, 1); } .js-zahlen .mk-card.da .mk-bar-fg { transform: none; }
+
+/* Partner: wenige Beispiele stehen nebeneinander statt untereinander */
+.mk-partner-raster { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
+.mk-partner, .mk-partner + .mk-partner { grid-column: 1 / -1; margin: 0; padding: clamp(1.1rem, 2.5vw, 1.8rem); border-radius: 1.6rem; background: var(--paper); border: 1px solid #eee7dc; box-shadow: 0 1.8rem 3rem -2.4rem #5d4c3888; }
+.mk-partner[data-n="2"] { grid-column: span 8; } .mk-partner[data-n="1"] { grid-column: span 4; }
+.mk-partner[data-n="3"] .mk-examples { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mk-partner[data-n="2"] .mk-examples { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mk-partner[data-n="1"] .mk-examples { grid-template-columns: minmax(0, 1fr); }
+.mk-partner.schmal { align-content: start; } .mk-partner[data-n="0"] .mk-partner-head { margin-bottom: 0; }
+.mk-partner.breit .mk-examples img { aspect-ratio: 1; } .mk-examples .feed-title { font-size: 1rem; }
+
+/* Angebote und Kontakt */
+.mk-offers { gap: 1.1rem; } .mk-offers .mk-card { padding: 1.6rem; transition: transform .3s ease, box-shadow .3s ease; } .mk-offers .mk-card h3 { font-size: 1.35rem; }
+@media (hover: hover) { .mk-offers .mk-card:hover { transform: translateY(-4px); box-shadow: 0 2rem 2.8rem -1.9rem #5d4c38aa; } }
+.mk-contact { border: 0; background: none; } .mk-contact .mk-section { padding: clamp(2rem, 5vw, 4rem); margin-bottom: clamp(2rem, 5vw, 4rem); border-radius: 1.8rem; background: radial-gradient(ellipse at 92% 0, #5f7f5c, transparent 60%), var(--green); color: #fff; box-shadow: 0 2.4rem 3.4rem -2.2rem #3e593fcc; }
+.mk-contact h2 { margin-bottom: .6rem; } .mk-contact .mk-lead { color: #eaf0e4; } .mk-contact .mk-button { background: #fffdf8; color: var(--green); } .mk-contact .mk-button:hover { background: #f4e6d9; }
+@media (max-width: 48rem) { .mk-partner[data-n="2"], .mk-partner[data-n="1"] { grid-column: 1 / -1; } .mk-partner[data-n="3"] .mk-examples { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mk-partner[data-n="1"] .mk-examples { max-width: 20rem; } }
+@media (max-width: 36rem) { .person .mk-kicker { margin-bottom: .7rem; } .mk-platform, .mk-partner, .mk-partner + .mk-partner { padding: 1rem; border-radius: 1.3rem; } .mk-stat { padding: .85rem .9rem; } .mk-stat strong { font-size: 1.4rem; } .mk-contact .mk-section { width: calc(100% - 2rem); } }
+.mk-stat strong.lang { font-size: clamp(1.2rem, 2.2vw, 1.8rem); line-height: 1.43; white-space: nowrap; }
+@media (max-width: 36rem) { .mk-stat strong.lang { font-size: clamp(1rem, 4.5vw, 1.15rem); line-height: 1.7; letter-spacing: -.03em; } .mk-contact .mk-button { padding: .5rem 1rem; justify-content: center; text-align: center; font-size: .95rem; } }

@@ -1,0 +1,103 @@
+/* Rezeptübersicht und Rezeptseiten im aufgefrischten Stil. Ergänzt styles.css, rezepte.css und schlicht.css. */
+
+/* --- Übersicht ------------------------------------------------------------ */
+.rz { padding-block: clamp(1.4rem, 3vw, 2.4rem) clamp(3rem, 6vw, 5rem); }
+.rz-hero { padding: clamp(1.6rem, 5vw, 3.6rem); border-radius: 1.8rem; background: radial-gradient(ellipse at 91% 5%, #f8e4cd, transparent 61%), linear-gradient(115deg, #e9ecdf, #faf3e8); }
+.rz-search input { min-height: 54px; padding: 0 1.3rem; box-shadow: 0 1rem 1.8rem -1.2rem #5d4c3855; }
+.rz-tools { align-items: end; margin: 1.8rem 0 .6rem; }
+.chips { gap: .6rem; }
+.chip { display: inline-flex; align-items: center; gap: .65rem; min-height: 3.4rem; padding: .3rem 1.1rem .3rem .35rem; text-align: left; font-weight: 650; line-height: 1.15; transition: transform .25s ease, box-shadow .25s ease, background .2s ease, color .2s ease; }
+.chip img { width: 2.7rem; height: 2.7rem; border-radius: 50%; object-fit: cover; flex: none; }
+.chip small { display: block; margin-top: .12rem; color: var(--muted); font-size: .76rem; font-weight: 400; }
+.chip[aria-pressed="true"] { box-shadow: 0 1rem 1.5rem -1rem #3e593fcc; } .chip[aria-pressed="true"] small { color: #e3ebdc; }
+@media (hover: hover) { .chip:hover { transform: translateY(-2px); box-shadow: 0 .9rem 1.3rem -1rem #5d4c3899; } }
+.rz .rz-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: clamp(1rem, 2vw, 1.6rem); }
+.rz-card a { border-radius: 1.25rem; border-color: #eee7dc; }
+.rz-title { font-size: clamp(1rem, 1.5vw, 1.18rem); }
+
+/* --- Rezeptseite ------------------------------------------------------------- */
+.rn { padding-block: clamp(1.2rem, 2.5vw, 2rem) clamp(3rem, 6vw, 5rem); }
+.rn-top { grid-template-columns: minmax(0, 25rem) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; }
+.rn-cover { position: relative; top: 0; perspective: 1100px; padding: .6rem .8rem 1.4rem .4rem; }
+.rn-cover img { view-transition-name: rezeptfoto; }
+.rn-karte { position: relative; transform-style: preserve-3d; will-change: transform; }
+.rn-karte::before { content: ""; position: absolute; inset: 0; border-radius: 1.5rem; background: #f3e6d6; transform: translateZ(-46px) rotate(4deg) translate(3%, 1%); box-shadow: 0 1.8rem 2.4rem -1.4rem #4a382866; }
+.rn-cover img { position: relative; padding: 7px; border-radius: 1.5rem; background: #fff; box-shadow: 0 2.2rem 3rem -1.6rem #4a382899, 0 .4rem 1rem #4a382822; }
+.rn-side h1 { font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.06; letter-spacing: -.03em; }
+.rn-intro { font-size: clamp(1.05rem, 1.5vw, 1.18rem); } .rn-actions { margin-bottom: 0; }
+.rn-btn { min-height: 48px; padding: 0 1.35rem; font: inherit; font-weight: 700; cursor: pointer; transition: transform .25s ease, background .25s ease, color .25s ease; }
+.rn-btn:not(.rn-btn-light) { box-shadow: 0 1rem 1.6rem -1rem #3e593fcc; }
+@media (hover: hover) { .rn-btn:hover { transform: translateY(-2px); background: #324a33; color: #fff; } }
+.product { border-radius: 1.2rem; }
+
+/* Zutaten bleiben neben den Schritten stehen */
+.rn-kochen { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); gap: clamp(1.2rem, 3vw, 2.4rem); align-items: start; margin-top: clamp(2rem, 5vw, 3.8rem); }
+.rn-kochen .rn-ingredients { position: sticky; top: 5.2rem; max-height: calc(100vh - 6.4rem); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #cfc6b4 transparent; }
+.rn-ingredients, .rn-steps { border-radius: 1.4rem; padding: clamp(1.2rem, 3vw, 2rem); box-shadow: 0 1.4rem 2.4rem -2rem #5d4c3877; }
+.rn-ingredients ul { columns: auto; } .rn-ingredients label { padding-block: .12rem; } .rn-ingredients input { width: 1.1rem; height: 1.1rem; accent-color: var(--green); flex: none; translate: 0 .15rem; }
+.rn-ingredients h2, .rn-steps h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); letter-spacing: -.02em; }
+.rn-steps { margin-top: 0; } .rn-steps-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-bottom: 1.2rem; } .rn-steps-kopf h2 { margin: 0; }
+.rn-steps ol { columns: auto; padding: 0; list-style: none; counter-reset: s; }
+.rn-steps li { counter-increment: s; position: relative; margin: 0; padding: 0 0 1.5rem 3.7rem; min-height: 3.6rem; font-size: clamp(1.02rem, 1.3vw, 1.14rem); line-height: 1.6; }
+.rn-steps li::before { content: counter(s); position: absolute; left: 0; top: -.35rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #f4e6d9; color: var(--clay); font: 700 1.1rem/1 var(--serif); }
+.rn-steps li:not(:last-child)::after { content: ""; position: absolute; left: 1.22rem; top: 2.45rem; bottom: .6rem; width: 2px; border-radius: 2px; background: #efe5d8; }
+.rn-steps li:target::before { background: var(--clay); color: #fff; }
+.rn-tip { border-radius: 1rem; padding: 1rem 1.2rem; line-height: 1.55; }
+.rn-save { border-radius: 1.4rem; } .rn-related h2, .rn-save h2 { font-size: clamp(1.4rem, 2.2vw, 1.7rem); }
+
+/* --- Kochmodus: ein Schritt pro Bildschirm -------------------------------- */
+.kochmodus { width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: radial-gradient(ellipse at 91% 0, #f8e4cd, transparent 60%), linear-gradient(115deg, #eceee2, #faf3e8); color: var(--ink); overflow: hidden; }
+.kochmodus[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: km-auf .4s cubic-bezier(.2, .8, .2, 1); } .kochmodus::backdrop { background: #2b3327aa; }
+@keyframes km-auf { from { opacity: 0; transform: translateY(2.5rem) scale(.98); } }
+.km-kopf { padding: max(.9rem, env(safe-area-inset-top)) clamp(1rem, 4vw, 2.4rem) .4rem; }
+.km-zeile { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.km-stand { margin: 0; font-weight: 700; color: var(--clay); } .km-titel { margin: .1rem 0 0; color: var(--muted); font-size: .88rem; }
+.km-zu { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--ink); font: 400 1.6rem/1 system-ui; cursor: pointer; }
+.km-balken { display: flex; gap: .3rem; margin-top: .9rem; } .km-balken i { flex: 1; height: 5px; border-radius: 5px; background: #ded7c8; transition: background .3s ease; } .km-balken i.an { background: var(--green); }
+.km-bahn { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; perspective: 1400px; outline: none; } .km-bahn::-webkit-scrollbar { display: none; }
+.km-blatt { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; display: grid; padding: clamp(.8rem, 2.5vh, 1.6rem) clamp(1rem, 4vw, 2.4rem) clamp(1.2rem, 4vh, 2.6rem); }
+.km-karte { width: min(100%, 46rem); max-height: 100%; min-height: min(100%, 24rem); margin: auto; overflow-y: auto; display: grid; align-content: center; gap: 1.2rem; padding: clamp(1.4rem, 5vw, 3.4rem); border-radius: 1.8rem; background: #fffdf8; box-shadow: 0 2.2rem 3.4rem -2rem #4a382888, 0 .4rem 1.2rem #4a382814; }
+.km-nr { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: #f4e6d9; color: var(--clay); font: 700 1.6rem/1 var(--serif); }
+.km-text { margin: 0; font: 400 clamp(1.55rem, 4.6vw, 2.5rem)/1.35 var(--serif); letter-spacing: -.01em; } .km-text.lang { font-size: clamp(1.3rem, 3.6vw, 1.95rem); line-height: 1.42; }
+.km-karte h2 { margin: 0; color: var(--green); font-size: clamp(1.7rem, 4.5vw, 2.4rem); letter-spacing: -.02em; } .km-karte.zutaten, .km-karte.fertig { align-content: start; }
+.km-karte ul { margin: 0; padding: 0; list-style: none; font-size: clamp(1.08rem, 2.6vw, 1.25rem); } .km-karte ul li { border-bottom: 1px dashed var(--line); } .km-karte ul li.group { padding: 1rem 0 .3rem; border: 0; color: var(--green); font-weight: 700; }
+.km-karte label { display: flex; gap: .8rem; align-items: center; min-height: 3rem; cursor: pointer; } .km-karte input { width: 1.4rem; height: 1.4rem; accent-color: var(--green); flex: none; } .km-karte input:checked + span { color: var(--muted); text-decoration: line-through; }
+.km-karte.fertig img { width: 100%; max-height: 38vh; object-fit: cover; border-radius: 1.2rem; } .km-karte.fertig p { margin: 0; color: var(--muted); font-size: 1.1rem; line-height: 1.55; }
+.km-fuss { display: grid; grid-template-columns: 1fr 2fr; gap: .7rem; width: min(100% - 2rem, 46rem); margin-inline: auto; padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+.km-fuss button { min-height: 3.6rem; border-radius: 999px; border: 1px solid var(--green); background: transparent; color: var(--green); font: 700 1.1rem/1 system-ui, sans-serif; cursor: pointer; } .km-fuss .km-weiter { background: var(--green); color: #fff; } .km-fuss button:disabled { opacity: .35; cursor: default; }
+.km-wach { grid-column: 1 / -1; margin: 0; text-align: center; color: var(--muted); font-size: .8rem; }
+.kochmodus :focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
+
+@media (max-width: 62rem) { .rn-kochen { grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); } .rn-top { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); } }
+@media (max-width: 46rem) {
+  .rn-top, .rn-kochen { grid-template-columns: minmax(0, 1fr); } .rn-cover { width: min(100%, 24rem); margin-inline: auto; padding: .2rem .9rem 1.2rem .5rem; }
+  .rn-kochen .rn-ingredients { position: static; max-height: none; } .rn-steps li { padding-left: 3.3rem; }
+  .rn-actions .rn-btn { flex: 1 1 auto; justify-content: center; } .rn-actions .km-start { flex-basis: 100%; }
+  .rz .rz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; } .rz-title { padding: .7rem .75rem .2rem; } .rz-meta { padding: 0 .75rem .8rem; font-size: .8rem; } .rz-badge { font-size: .7rem; }
+  .chips { padding-block: .3rem .8rem; margin-inline: -1rem; scroll-snap-type: x proximity; scroll-padding-left: 1rem; scrollbar-width: none; } .chips::-webkit-scrollbar { display: none; } .chip { scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) { .kochmodus[open] { animation: none; } .chip, .rn-btn { transition: none; } }
+@media print { .site-header, .footer, .rn-actions, .km-start, .rn-save, .rn-related, .rn-back, .vorschau-hinweis { display: none !important; } .rn-kochen .rn-ingredients { position: static; max-height: none; overflow: visible; } }
+
+button, a, label { -webkit-tap-highlight-color: transparent; }
+.km-fuss button:active, .rn-btn:active, .chip:active { transform: scale(.97); }
+
+/* Zufallsrezept */
+.rz-zufall { min-height: 40px; padding: 0 1.1rem; border: 1px solid var(--green); border-radius: 999px; background: transparent; color: var(--green); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.rz-zufall:active { background: var(--green); color: #fff; } @media (hover: hover) { .rz-zufall:hover { background: var(--green); color: #fff; } } .rz-zufall:focus-visible { outline: 3px solid var(--clay); outline-offset: 2px; }
+.rz-tools > .rz-sort { margin-left: auto; } @media (max-width: 46rem) { .rz-tools > .rz-sort { margin-left: 0; } .rz-zufall { justify-self: start; } }
+
+/* Timer im Kochmodus */
+.km-timer { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; }
+.km-timer button { display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: 0 1.2rem; border: 1px solid var(--clay); border-radius: 999px; background: #fbf1e8; color: var(--clay); font: 700 1rem/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; }
+.km-timer button::before { content: ""; width: .95rem; height: .95rem; border: 2px solid currentColor; border-radius: 50%; background: linear-gradient(currentColor, currentColor) 50% 18% / 2px 38% no-repeat; }
+.km-timer button:active { background: var(--clay); color: #fff; }
+.km-uhr { display: flex; align-items: center; gap: .55rem; margin: 0 0 0 auto; padding: .3rem .35rem .3rem .9rem; border-radius: 999px; background: var(--green); color: #fff; font-size: .82rem; } .km-uhr[hidden] { display: none; }
+.km-uhr b { font: 700 1.15rem/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; } .km-uhr span { opacity: .85; max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.km-uhr button { width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: #ffffff2e; color: #fff; font: 400 1.2rem/1 system-ui; cursor: pointer; }
+.km-uhr.um { background: var(--clay); animation: km-puls 1s ease-in-out 6; } @keyframes km-puls { 50% { transform: scale(1.06); } }
+@media (max-width: 30rem) { .km-uhr span { display: none; } .km-uhr.um span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .km-uhr.um { animation: none; } }
+
+/* Ohne JavaScript gibt es keinen Kochmodus */
+@media (scripting: none) { .km-start { display: none; } }

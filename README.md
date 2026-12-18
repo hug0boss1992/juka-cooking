@@ -72,3 +72,11 @@ Sortiert wird nach Aufrufen aus dem Instagram-Export (`intern/rezepte-beliebthei
 4. Unter **Settings → Secrets and variables → Actions → Variables** die Repository-Variable `TIKTOK_ENABLED` auf `true` setzen und den Workflow **Instagram-Feed und GitHub Pages** manuell starten. Danach die TikTok-Kacheln auf der veröffentlichten Seite prüfen. Wenn TikTok nicht erreichbar ist, bleibt die Website mit direktem Profil-Link verfügbar. Details stehen im Workflow-Lauf.
 
 GitHub liest bis zu 60 öffentliche TikTok-Videos und prüft daraus bis zu 24 über mehrere Seiten verteilte Titelbilder. Ähnliche Titelbilder und Texte werden mit dem Instagram-Feed und innerhalb des TikTok-Bestands abgeglichen. Stärker bearbeitete Crossposts können dadurchrutschen. Der Browser wählt bis zu sechs Videos aus dem bereinigten Bestand. TikTok-Titelbilder und die generierte Liste werden beim Veröffentlichen in die statische Seite gepackt. Sie landen außerhalb der öffentlichen Git-Historie. [TikTok-Videoliste](https://developers.tiktok.com/docs/en/tiktok-api-v2-video-list)
+
+## Design „schlicht“ (seit 18.12.2026)
+
+Das Aussehen der Website entsteht in einem letzten Schritt direkt vor dem Hochladen: `node scripts/auffrischen.mjs` (im Workflow **Instagram-Feed und GitHub Pages**). Die Generatoren und die Dateien in `public/` bleiben wie bisher; das Skript ändert nur die Darstellung (Foto-Fächer, Kategorien, Empfehlungen als Karten, Kochmodus mit Timer, Leiste fürs Handy), keine Rezepte, Links, Codes oder Kennzeichnungen. Stile und Skripte liegen in `scripts/frisch/`.
+
+- Lokal ansehen: `node scripts/build-site.mjs`, dann `node scripts/auffrischen.mjs <ordner>` schreibt die aufgefrischten Seiten in einen eigenen Ordner.
+- Passt eine Seite nicht zum erwarteten Aufbau, bleibt sie unverändert und der Lauf zeigt eine Warnung.
+- Zurück zum alten Aussehen: den Schritt „Seiten auffrischen“ in `.github/workflows/feed.yml` entfernen.
