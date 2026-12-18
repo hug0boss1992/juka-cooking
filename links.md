@@ -50,4 +50,5 @@ UGC & Kooperationen mit Marken, die ich wirklich nutze.
 ### Amazon
 
 - Logo: ![](products/amazon-logo.svg)
+- ![](products/amazon-logo.svg) [Mein Amazon-Storefront](https://www.amazon.de/shop/jukacooking) – Meine Küchengeräte und Lieblingsprodukte an einem Ort.
 - Shop: [Zur Amazon-Startseite](https://www.amazon.de/?tag=jukawebsite-21)

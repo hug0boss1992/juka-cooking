@@ -195,3 +195,122 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 /* Krümel an der Maus (nur Kopfbereich der Startseite) */
 .hero { position: relative; } .kruemel { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; } .hero > .wrap { position: relative; z-index: 1; }
 .kruemel-schalter { border: 0; padding: 0; background: none; color: var(--green); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+
+/* Empfehlungen als Karten mit Tiefe (Kadir, 18.12.2026): geschlossen eine Karte je Partner, offen ein breites Fenster */
+.kacheln { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.7rem, 1.5vw, 1.1rem); align-items: stretch; perspective: 1400px; }
+.kacheln .partner { --tx: 0deg; --ty: 0deg; border-radius: 1.3rem; border-color: #eee7dc; transform-style: preserve-3d; transform: rotateX(var(--ty)) rotateY(var(--tx)); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease; box-shadow: 0 1.4rem 2.2rem -1.6rem #5d4c3899, 0 .2rem .5rem #5d4c3814; }
+.kacheln .partner[open] { grid-column: 1 / -1; order: 1; transform: none; box-shadow: 0 2rem 3rem -2rem #5d4c38aa, 0 .2rem .6rem #5d4c3814; }
+@media (hover: hover) { .kacheln .partner:not([open]):hover { transform: translateY(-4px) rotateX(var(--ty)) rotateY(var(--tx)); box-shadow: 0 2.2rem 2.6rem -1.6rem #5d4c38aa, 0 .3rem .7rem #5d4c381f; } }
+.kacheln .partner:not([open]) summary, .kacheln .partner:has(.partner-bilder):not([open]) summary, .kacheln .partner:has(.partner-bilder):has(.partner-discount):not([open]) summary { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; justify-items: center; align-items: center; gap: .7rem; min-height: 16.5rem; padding: 1.3rem 1rem 1.1rem; border-radius: inherit; text-align: center; transform-style: preserve-3d; }
+.kacheln .partner:not([open]) summary:hover { background: none; }
+.kacheln .partner:not([open]) .partner-logo, .kacheln .partner:not([open]) .partner-logo[src$="/sharkninja-logo.svg"] { width: auto; max-width: 78%; height: 2.3rem; object-position: center; transform: translateZ(26px); }
+.kacheln .partner:not([open]):not(:has(.partner-bilder)) .partner-logo { grid-row: 2; height: 3.2rem; }
+/* Produktbilder als kleiner Fächer, der sich unter der Maus öffnet */
+.kacheln .partner:not([open]) .partner-bilder { perspective: 700px; transform-style: preserve-3d; transform: translateZ(40px); align-items: center; justify-content: center; }
+.kacheln .partner:not([open]) .partner-bilder img { width: clamp(4.2rem, 6.6vw, 5.6rem); height: clamp(4.2rem, 6.6vw, 5.6rem); padding: .3rem; border-radius: 1rem; box-shadow: 0 1rem 1.3rem -.8rem #4a382899; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.kacheln .partner:not([open]) .partner-bilder img + img { margin-left: -1.7rem; }
+.kacheln .partner:not([open]) .partner-bilder img:nth-child(1) { transform: rotateY(22deg) rotate(-7deg) translateZ(-10px); }
+.kacheln .partner:not([open]) .partner-bilder img:nth-child(2) { transform: translateZ(26px) scale(1.06); z-index: 1; }
+.kacheln .partner:not([open]) .partner-bilder img:nth-child(3) { transform: rotateY(-22deg) rotate(7deg) translateZ(-10px); }
+.kacheln .partner:not([open]) .partner-bilder img:nth-child(2):last-child { transform: rotateY(-18deg) rotate(6deg) translateZ(10px); }
+@media (hover: hover) {
+  .kacheln .partner:not([open]) summary:hover .partner-bilder img:nth-child(1) { transform: translateX(-22%) rotateY(14deg) rotate(-10deg); }
+  .kacheln .partner:not([open]) summary:hover .partner-bilder img:nth-child(2) { transform: translateY(-8%) translateZ(46px) scale(1.1); }
+  .kacheln .partner:not([open]) summary:hover .partner-bilder img:nth-child(3), .kacheln .partner:not([open]) summary:hover .partner-bilder img:nth-child(2):last-child { transform: translateX(22%) rotateY(-14deg) rotate(10deg); }
+}
+.kacheln .partner:not([open]) .partner-labels, .kacheln .partner:has(.partner-bilder):has(.partner-discount):not([open]) .partner-labels { grid-column: auto; grid-row: auto; justify-content: center; gap: .35rem .45rem; transform: translateZ(18px); }
+.kacheln .partner:not([open]) .partner-zahl { display: inline; flex-basis: 100%; } .kacheln .partner:not([open]) .partner-discount { white-space: normal; text-align: center; justify-content: center; flex-wrap: wrap; font-size: .7rem; border-radius: .8rem; }
+.kacheln .partner:not([open]) .partner-toggle { width: auto; height: auto; border: 0; transform: translateZ(18px); color: var(--green); font-size: .86rem; font-weight: 700; } .kacheln .partner:not([open]) .partner-toggle::after { content: "Ansehen →"; }
+.kacheln .partner[open] summary { min-height: 3.6rem; } .kacheln .partner[open] .partner-toggle::after { content: none; }
+.kacheln .partner[open] .partner-toggle { width: 2.2rem; height: 2.2rem; border: 1px solid var(--line); border-radius: 50%; transform: none; position: relative; }
+.kacheln .partner[open] .partner-toggle::before { content: "×"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink); font: 400 1.35rem/1 system-ui; }
+/* Übergang Karte ↔ Fenster */
+@media (max-width: 52rem) { .kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) {
+  .kacheln .partner:not([open]) summary, .kacheln .partner:has(.partner-bilder):not([open]) summary, .kacheln .partner:has(.partner-bilder):has(.partner-discount):not([open]) summary { min-height: 13.5rem; padding: 1rem .6rem .9rem; gap: .55rem; }
+  .kacheln .partner:not([open]) .partner-logo, .kacheln .partner:not([open]) .partner-logo[src$="/sharkninja-logo.svg"] { height: 1.8rem; }
+  .kacheln .partner:not([open]) .partner-bilder img { width: 3.7rem; height: 3.7rem; border-radius: .8rem; } .kacheln .partner:not([open]) .partner-bilder img:nth-child(3) { display: block; } .kacheln .partner:not([open]) .partner-bilder img + img { margin-left: -1.6rem; }
+  .kacheln .partner:not([open]) .partner-zahl { display: inline; font-size: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) { .kacheln .partner, .kacheln .partner-bilder img { transition: none; } }
+.kacheln .partner:not([open]) summary { height: 100%; } .kacheln .partner:not([open]) .partner-logo { grid-row: 1; } .kacheln .partner:not([open]) .partner-bilder { grid-row: 2; }
+.kacheln .partner:not([open]) .partner-labels { grid-row: 3; } .kacheln .partner:not([open]) .partner-toggle { grid-row: 4; }
+/* Ist ein Fenster offen, bleiben die anderen Partner als schmale Leiste darüber: Wechseln ohne Scrollen */
+.kacheln:has(.partner[open]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kacheln:has(.partner[open]) .partner:not([open]) summary { display: flex; align-items: center; justify-content: center; gap: .9rem; min-height: 4.2rem; height: 100%; padding: .6rem .9rem; }
+.kacheln:has(.partner[open]) .partner:not([open]) .partner-labels, .kacheln:has(.partner[open]) .partner:not([open]) .partner-toggle { display: none; }
+.kacheln:has(.partner[open]) .partner:not([open]) .partner-logo, .kacheln:has(.partner[open]) .partner:not([open]) .partner-logo[src$="/sharkninja-logo.svg"] { height: 1.7rem; max-width: 55%; transform: none; }
+.kacheln:has(.partner[open]) .partner:not([open]) .partner-bilder { transform: none; }
+.kacheln:has(.partner[open]) .partner:not([open]) .partner-bilder img { width: 2.5rem; height: 2.5rem; padding: .15rem; border-radius: .6rem; }
+.kacheln:has(.partner[open]) .partner:not([open]) .partner-bilder img + img { margin-left: -1rem; }
+@media (max-width: 36rem) {
+  .kacheln:has(.partner[open]) .partner:not([open]) summary { min-height: 3.4rem; padding: .5rem; }
+  .kacheln:has(.partner[open]) .partner:not([open]) .partner-bilder { display: none; }
+  .kacheln:has(.partner[open]) .partner:not([open]) .partner-logo, .kacheln:has(.partner[open]) .partner:not([open]) .partner-logo[src$="/sharkninja-logo.svg"] { max-width: 90%; height: 1.5rem; }
+}
+
+/* Aktionen (Sales, Mystery Gift) als normale Karte in der Reihe, mit kleinem Hinweis „Aktion“ (Kadir, 18.12.2026: die Bänder passten nicht) */
+.partner-products li:has(.partner-offer) { grid-column: auto; max-width: none; }
+.partner-offer, .partner-offer:has(img) { position: relative; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: stretch; border-color: #eee7dc; background: #fff; }
+.partner-offer img { aspect-ratio: 5 / 4; height: auto; padding: 0; object-fit: cover; background: #111214; }
+.partner-offer .partner-product-copy { padding: .7rem .8rem .85rem; border-top: 1px solid #f1ebe1; background: var(--paper); }
+.partner-offer strong { font-size: .95rem; }
+.partner-offer::before { content: "Aktion"; position: absolute; z-index: 1; top: .5rem; left: .5rem; padding: .18rem .55rem; border-radius: 999px; background: var(--clay); color: #fff; font-size: .7rem; font-weight: 700; letter-spacing: .03em; }
+@media (max-width: 36rem) { .partner-offer img { aspect-ratio: 5 / 4; } }
+.partner-product img, .partner-offer img { aspect-ratio: 1; }
+@media (max-width: 36rem) { .partner-product img, .partner-offer img { aspect-ratio: 1; } }
+.partner-offer img { object-fit: contain; }
+
+/* Neuer Übergang (Kadir, 18.12.2026): Karten bleiben stehen, gewählte Karte hebt sich, darunter klappt das Fenster in 3D auf */
+.kacheln.mit-fenster .partner.gewaehlt { border-color: var(--green); transform: translateY(-6px) rotateX(var(--ty)) rotateY(var(--tx)); box-shadow: 0 2.4rem 2.6rem -1.7rem #3e593fbb, 0 0 0 1px var(--green); }
+.kacheln.mit-fenster .partner.gewaehlt .partner-toggle::after { content: "Schließen ×"; }
+.kacheln.mit-fenster .partner.gewaehlt .partner-bilder img:nth-child(1) { transform: translateX(-22%) rotateY(14deg) rotate(-10deg); }
+.kacheln.mit-fenster .partner.gewaehlt .partner-bilder img:nth-child(2) { transform: translateY(-8%) translateZ(46px) scale(1.1); }
+.kacheln.mit-fenster .partner.gewaehlt .partner-bilder img:nth-child(3), .kacheln.mit-fenster .partner.gewaehlt .partner-bilder img:nth-child(2):last-child { transform: translateX(22%) rotateY(-14deg) rotate(10deg); }
+.partner-fenster { display: grid; grid-template-rows: 0fr; perspective: 1800px; perspective-origin: 50% 0; transition: grid-template-rows .45s cubic-bezier(.2, .8, .2, 1); }
+.partner-fenster[hidden] { display: none; } .partner-fenster.auf { grid-template-rows: 1fr; }
+.partner-fenster-huelle { min-height: 0; overflow: clip; overflow-clip-margin: 3rem; padding-top: 1.1rem; }
+.partner-fenster-innen { position: relative; border: 1px solid var(--green); border-radius: 1.3rem; background: var(--paper); box-shadow: 0 2rem 3rem -2rem #5d4c38aa, 0 .2rem .6rem #5d4c3814;
+  transform-origin: 50% 0; transform: rotateX(-78deg); opacity: 0; transition: transform .6s cubic-bezier(.2, .9, .25, 1.06), opacity .3s ease; backface-visibility: hidden; }
+.partner-fenster.auf .partner-fenster-innen { transform: none; opacity: 1; }
+.partner-fenster.auf.wechsel .partner-fenster-innen { transform: rotateX(-38deg); opacity: 0; transition-duration: .18s, .16s; transition-timing-function: ease-in; }
+/* kleiner Zeiger vom Fenster zur gewählten Karte */
+.partner-fenster-innen::before { content: ""; position: absolute; left: var(--zeiger, 50%); top: -.5rem; width: .95rem; height: .95rem; margin-left: -.48rem; rotate: 45deg; border: 1px solid var(--green); border-right: 0; border-bottom: 0; border-radius: .2rem 0 0 0; background: var(--paper); transition: left .35s cubic-bezier(.2, .8, .2, 1); }
+.partner-fenster .partner-content { border-top: 0; padding: 1.2rem clamp(.8rem, 2vw, 1.3rem) 1.2rem; }
+@media (max-width: 36rem) {
+  .kacheln.mit-fenster .partner:not([open]) summary, .kacheln.mit-fenster .partner:has(.partner-bilder):not([open]) summary, .kacheln.mit-fenster .partner:has(.partner-bilder):has(.partner-discount):not([open]) summary { min-height: 9.6rem; padding: .8rem .5rem .7rem; gap: .4rem; }
+  .kacheln.mit-fenster .partner:not([open]) .partner-zahl { display: none; }
+  .kacheln.mit-fenster .partner:not([open]) .partner-bilder img { width: 3.2rem; height: 3.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .partner-fenster, .partner-fenster-innen, .partner-fenster-innen::before { transition: none; } }
+@media (max-width: 52rem) { .partner-fenster-innen::before { display: none; } }
+
+/* Produktkarte unter der Maus: tritt nach vorn, die übrigen treten leicht zurück (Kadir, 18.12.2026) */
+.partner-products a { transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease, border-color .25s ease, opacity .3s ease, filter .3s ease; }
+.partner-product img { transition: transform .45s cubic-bezier(.2, .8, .2, 1); } .partner-product-link { transition: letter-spacing .3s ease; }
+@media (hover: hover) {
+  .tiefe .partner-products a:hover { --hoch: 54px; z-index: 2; border-color: var(--green); box-shadow: 0 2.6rem 2.8rem -1.5rem #3e593f99, 0 0 0 1px var(--green); }
+  .partner-products a:hover img { transform: scale(1.07); } .partner-products .partner-offer:hover img, .partner-products .partner-link:hover img { transform: scale(1.03); }
+  .partner-products a:hover .partner-product-link { text-decoration: underline; letter-spacing: .02em; }
+  .partner-products:has(a:hover) a:not(:hover) { opacity: .62; filter: saturate(.75); }
+}
+.partner-products li { position: relative; } .partner-products li:has(a:hover) { z-index: 2; }
+.partner-products a:focus-visible { --hoch: 54px; border-color: var(--green); }
+/* Amazon-Fenster: zwei Linkkarten mit Logo */
+.partner-link img { padding: 22% 14%; background: #fff; object-fit: contain; }
+@media (prefers-reduced-motion: reduce) { .partner-products a, .partner-product img { transition: none; } }
+
+/* Dieselben Hervorhebungen über die Klasse .maus (echte Mausbewegung), unabhängig von der Browser-Meldung „hover“ */
+.tiefe .top-recipes-grid a.maus, .tiefe .feed-grid a.maus, .tiefe .rz-grid a.maus, .tiefe .lust-grid a.maus { --hoch: 22px; }
+.tiefe .partner-products a.maus { --hoch: 54px; z-index: 2; border-color: var(--green); box-shadow: 0 2.6rem 2.8rem -1.5rem #3e593f99, 0 0 0 1px var(--green); }
+.partner-products a.maus img { transform: scale(1.07); } .partner-products .partner-offer.maus img, .partner-products .partner-link.maus img { transform: scale(1.03); }
+.partner-products a.maus .partner-product-link { text-decoration: underline; letter-spacing: .02em; }
+.partner-products.hat-maus a:not(.maus) { opacity: .62; filter: saturate(.75); } .partner-products li:has(a.maus) { z-index: 2; }
+.kacheln .partner.maus:not(.gewaehlt):not([open]) { transform: translateY(-4px) rotateX(var(--ty)) rotateY(var(--tx)); box-shadow: 0 2.2rem 2.6rem -1.6rem #5d4c38aa, 0 .3rem .7rem #5d4c381f; }
+.kacheln .partner.maus:not([open]) .partner-bilder img:nth-child(1) { transform: translateX(-22%) rotateY(14deg) rotate(-10deg); }
+.kacheln .partner.maus:not([open]) .partner-bilder img:nth-child(2) { transform: translateY(-8%) translateZ(46px) scale(1.1); }
+.kacheln .partner.maus:not([open]) .partner-bilder img:nth-child(3), .kacheln .partner.maus:not([open]) .partner-bilder img:nth-child(2):last-child { transform: translateX(22%) rotateY(-14deg) rotate(10deg); }
+
+/* Kopfbereich ohne Foto-Fächer (Kooperationsseite): eine Spalte, Text darf breiter laufen */
+.profile:not(:has(.faecher)) { grid-template-columns: minmax(0, 1fr); } .profile:not(:has(.faecher)) .person { justify-content: start; max-width: 52rem; }
+.profile:not(:has(.faecher)) .person .bio { max-width: 46rem; }

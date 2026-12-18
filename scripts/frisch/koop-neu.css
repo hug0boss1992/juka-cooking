@@ -29,3 +29,6 @@
 @media (max-width: 36rem) { .person .mk-kicker { margin-bottom: .7rem; } .mk-platform, .mk-partner, .mk-partner + .mk-partner { padding: 1rem; border-radius: 1.3rem; } .mk-stat { padding: .85rem .9rem; } .mk-stat strong { font-size: 1.4rem; } .mk-contact .mk-section { width: calc(100% - 2rem); } }
 .mk-stat strong.lang { font-size: clamp(1.2rem, 2.2vw, 1.8rem); line-height: 1.43; white-space: nowrap; }
 @media (max-width: 36rem) { .mk-stat strong.lang { font-size: clamp(1rem, 4.5vw, 1.15rem); line-height: 1.7; letter-spacing: -.03em; } .mk-contact .mk-button { padding: .5rem 1rem; justify-content: center; text-align: center; font-size: .95rem; } }
+
+/* Foto-Fächer nur auf breiten Bildschirmen; sobald der Kopfbereich einspaltig wird (Tablet hochkant, Handy), entfällt er */
+@media (max-width: 62rem) { .koop-faecher { display: none; } }

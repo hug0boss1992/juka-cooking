@@ -39,10 +39,10 @@ if (!reduced) {
   addEventListener('scroll', wake, { passive: true }); addEventListener('resize', wake);
   for (const g of document.querySelectorAll('.feed-grid')) new MutationObserver(() => { addCards(g); wake(); }).observe(g, { childList: true });
   for (const t of ['click', 'input', 'change']) addEventListener(t, () => setTimeout(wake, 30));
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  { // Karten reagieren auf echte Mausbewegung (manche Browser melden „keine Maus“, obwohl eine da ist)
     const sel = SEL;
-    document.addEventListener('pointermove', (e) => { const a = e.target.closest?.(sel); if (!a) return; const r = a.parentElement.getBoundingClientRect(); a.style.setProperty('--nx', (((e.clientX - r.left) / r.width - 0.5) * 9).toFixed(2) + 'deg'); a.style.setProperty('--ny', (((e.clientY - r.top) / r.height - 0.5) * -7).toFixed(2) + 'deg'); }, { passive: true });
-    document.addEventListener('pointerout', (e) => { const a = e.target.closest?.(sel); if (a && !a.contains(e.relatedTarget)) { a.style.removeProperty('--nx'); a.style.removeProperty('--ny'); } });
+    document.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const a = e.target.closest?.(sel); if (!a) return; if (!a.classList.contains('maus')) { a.classList.add('maus'); a.parentElement.parentElement.classList.add('hat-maus'); } const r = a.parentElement.getBoundingClientRect(); a.style.setProperty('--nx', (((e.clientX - r.left) / r.width - 0.5) * 9).toFixed(2) + 'deg'); a.style.setProperty('--ny', (((e.clientY - r.top) / r.height - 0.5) * -7).toFixed(2) + 'deg'); }, { passive: true });
+    document.addEventListener('pointerout', (e) => { const a = e.target.closest?.(sel); if (a && !a.contains(e.relatedTarget)) { a.style.removeProperty('--nx'); a.style.removeProperty('--ny'); a.classList.remove('maus'); a.parentElement.parentElement.classList.remove('hat-maus'); } });
   }
 }
 addCards(document); wake();
@@ -110,6 +110,43 @@ if (feld && !reduced) {
   else { const erste = (e) => { if (e.pointerType !== 'mouse') return; removeEventListener('pointermove', erste); kruemelStart(); }; addEventListener('pointermove', erste, { passive: true }); }
 }
 
+// ---- Empfehlungen als Karten: Die vier Karten bleiben an ihrem Platz. Die gewählte hebt sich an, darunter klappt ein Fenster
+// mit ihren Produkten in 3D auf (Kadir, 18.12.2026: kein Umspringen, kein Überblenden). Ohne JavaScript öffnet die Karte wie ein normales <details>.
+const kacheln = document.querySelector('.partner-list.kacheln');
+if (kacheln) {
+  const alle = [...kacheln.querySelectorAll('details.partner')];
+  const fenster = document.createElement('div'), huelle = document.createElement('div'), innen = document.createElement('div');
+  fenster.className = 'partner-fenster'; fenster.id = 'partner-fenster'; fenster.hidden = true; huelle.className = 'partner-fenster-huelle'; innen.className = 'partner-fenster-innen';
+  huelle.append(innen); fenster.append(huelle); kacheln.after(fenster); kacheln.classList.add('mit-fenster');
+  const inhalt = new Map(alle.map((d) => [d, d.querySelector('.partner-content')]));
+  for (const d of alle) { const k = d.querySelector('summary'); k.setAttribute('aria-controls', 'partner-fenster'); k.setAttribute('aria-expanded', 'false'); }
+  let offen = null, uhr = 0;
+  const zeiger = (d) => { const r = d.getBoundingClientRect(), k = kacheln.getBoundingClientRect(); fenster.style.setProperty('--zeiger', (r.left + r.width / 2 - k.left).toFixed(1) + 'px'); };
+  const zurueck = (d) => { d.append(inhalt.get(d)); d.classList.remove('gewaehlt'); d.querySelector('summary').setAttribute('aria-expanded', 'false'); };
+  const herein = (d) => { innen.append(inhalt.get(d)); d.classList.add('gewaehlt'); d.querySelector('summary').setAttribute('aria-expanded', 'true'); zeiger(d); };
+  function waehle(d) {
+    clearTimeout(uhr); const alt = offen, ziel = alt === d ? null : d;
+    if (!alt) { // öffnen
+      offen = ziel; herein(ziel); fenster.hidden = false; void fenster.offsetHeight; fenster.classList.add('auf'); wake();
+      requestAnimationFrame(() => { const r = (kacheln.closest('section') || kacheln).getBoundingClientRect(); const oben = r.top - (innerWidth < 576 ? 8 : 70); if (Math.abs(oben) > 40) scrollTo({ top: scrollY + oben, behavior: reduced ? 'auto' : 'smooth' }); }); // Überschrift und Karten bleiben im Bild
+    } else if (!ziel) { // schließen
+      offen = null; fenster.classList.remove('auf'); alt.classList.remove('gewaehlt'); alt.querySelector('summary').setAttribute('aria-expanded', 'false');
+      uhr = setTimeout(() => { zurueck(alt); fenster.hidden = true; }, reduced ? 0 : 420);
+    } else { // wechseln: Inhalt kippt kurz weg, der neue klappt auf
+      offen = ziel; alt.classList.remove('gewaehlt'); alt.querySelector('summary').setAttribute('aria-expanded', 'false'); ziel.classList.add('gewaehlt'); zeiger(ziel); fenster.classList.add('wechsel');
+      uhr = setTimeout(() => { zurueck(alt); herein(ziel); void innen.offsetHeight; fenster.classList.remove('wechsel'); wake(); }, reduced ? 0 : 190);
+    }
+  }
+  kacheln.addEventListener('click', (e) => { const k = e.target.closest('summary'); if (!k || !kacheln.contains(k)) return; e.preventDefault(); waehle(k.parentElement); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && offen && !document.querySelector('dialog[open]')) { const d = offen; waehle(d); d.querySelector('summary').focus({ preventScroll: true }); } });
+  addEventListener('resize', () => { if (offen) zeiger(offen); });
+  // Karten neigen sich leicht zur Maus
+  if (!reduced) {
+    kacheln.addEventListener('pointermove', (e) => { const d = e.target.closest?.('details.partner'); if (!d || e.pointerType !== 'mouse') return; d.classList.add('maus'); const r = d.getBoundingClientRect(); d.style.setProperty('--tx', (((e.clientX - r.left) / r.width - 0.5) * 12).toFixed(2) + 'deg'); d.style.setProperty('--ty', (((e.clientY - r.top) / r.height - 0.5) * -9).toFixed(2) + 'deg'); }, { passive: true });
+    kacheln.addEventListener('pointerout', (e) => { const d = e.target.closest?.('details.partner'); if (d && !d.contains(e.relatedTarget)) { d.style.removeProperty('--tx'); d.style.removeProperty('--ty'); d.classList.remove('maus'); } });
+  }
+}
+
 // ---- Suche auf der Startseite: öffnet die Rezeptsuche direkt (die Website erlaubt kein Absenden von Formularen)
 document.querySelector('.lust-suche')?.addEventListener('submit', (e) => { e.preventDefault(); const q = e.currentTarget.querySelector('input').value.trim(); location.href = e.currentTarget.getAttribute('action') + (q ? '?q=' + encodeURIComponent(q) : ''); });
 // ---- Links nach außen öffnen einen neuen Tab, auch die nachgeladenen Beiträge; Jukas Seite bleibt offen
@@ -122,7 +159,7 @@ document.addEventListener('click', async (e) => { const b = e.target.closest?.('
   try { await navigator.clipboard.writeText(code); ok = true; } catch { // ältere Browser oder fehlende Freigabe: über ein unsichtbares Feld kopieren
     const f = Object.assign(document.createElement('textarea'), { value: code, readOnly: true }); f.style.cssText = 'position:fixed;opacity:0;'; document.body.append(f); f.select(); try { ok = document.execCommand('copy'); } catch { ok = false; } f.remove(); b.focus({ preventScroll: true }); }
   sag(ok ? `Code ${code} kopiert` : `Code: ${code}`); });
-for (const d of document.querySelectorAll('details.partner')) d.addEventListener('toggle', () => { if (!d.open) return; wake(); requestAnimationFrame(() => { const r = d.getBoundingClientRect(); if (r.top < 70 || r.top > innerHeight * 0.6) scrollTo({ top: scrollY + r.top - 84, behavior: reduced ? 'auto' : 'smooth' }); }); });
+for (const d of document.querySelectorAll('details.partner')) d.addEventListener('toggle', () => { if (!d.open) return; wake(); requestAnimationFrame(() => { const r = (d.closest('.kacheln') || d).getBoundingClientRect(); if (r.top < 70 || r.top > innerHeight * 0.6) scrollTo({ top: scrollY + r.top - 84, behavior: reduced ? 'auto' : 'smooth' }); }); });
 
 // ---- Foto-Fächer im Kopfbereich: öffnet sich beim Laden, folgt weich der Maus bzw. der Handyneigung ---------------------
 const fan = document.querySelector('.faecher');

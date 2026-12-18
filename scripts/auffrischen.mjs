@@ -36,9 +36,9 @@ const FAECHER = WUNSCH.map((slug) => rezepte.find((r) => r.slug === slug)).filte
 for (const r of rezepte) { if (FAECHER.length >= 5) break; if (!FAECHER.includes(r)) FAECHER.push(r); }
 
 // Fächer: ohne JavaScript stehen die ersten drei Karten, mit JavaScript lassen sich alle durchblättern
-function macheFaecher(karten, name, woche) {
+function macheFaecher(karten, name, woche, faul) {
   const platz = (i) => (i === 0 ? 'mitte' : i === 1 ? 'rechts' : i === karten.length - 1 ? 'links' : 'fort');
-  return `<div class="faecher-box"><div class="faecher" role="group" aria-roledescription="Karussell" aria-label="${name}"${woche ? ' data-woche' : ''}><div class="faecher-buehne">\n            ${karten.map((k, i) => `<a class="${platz(i)}" href="${k.href}"${platz(i) === 'fort' ? ' tabindex="-1"' : ''}><img ${platz(i) === 'fort' ? 'data-src' : 'src'}="${k.img}" alt="" width="640" height="800">${k.ad ? '<em class="ad">Anzeige</em>' : ''}<span>${k.titel}</span></a>`).join('\n            ')}\n          </div></div><p class="faecher-nav" hidden><button type="button" data-richtung="-1" aria-label="Vorheriges Gericht">‹</button><button type="button" data-richtung="1" aria-label="Nächstes Gericht">›</button></p></div>`;
+  return `<div class="faecher-box"><div class="faecher" role="group" aria-roledescription="Karussell" aria-label="${name}"${woche ? ' data-woche' : ''}><div class="faecher-buehne">\n            ${karten.map((k, i) => `<a class="${platz(i)}" href="${k.href}"${platz(i) === 'fort' ? ' tabindex="-1"' : ''}><img ${platz(i) === 'fort' ? 'data-src' : 'src'}="${k.img}" alt="" width="640" height="800"${faul ? ' loading="lazy"' : ''}>${k.ad ? '<em class="ad">Anzeige</em>' : ''}<span>${k.titel}</span></a>`).join('\n            ')}\n          </div></div><p class="faecher-nav" hidden><button type="button" data-richtung="-1" aria-label="Vorheriges Gericht">‹</button><button type="button" data-richtung="1" aria-label="Nächstes Gericht">›</button></p></div>`;
 }
 
 // „Worauf hast du Lust?“: Kategorien mit großem Foto, ohne Wiederholung von Fächer und Bestenliste
@@ -68,10 +68,23 @@ function startseite(h) {
     const pille = d.match(/partner-discount">[^<]*<strong>([^<]+)<\/strong>/)?.[1] || '', code = d.match(/Mit dem Code ([A-Z0-9-]+)/)?.[1] || (pille && !pille.includes('+') ? pille : '');
     const wort = marke === 'SharkNinja' ? 'ninja' : '', treffer = wort ? rezepte.filter((r) => new RegExp(`data-search="[^"]*${wort}[^"]*"[^>]*>\\s*<a href="${r.slug}\\.html"`).test(rzText)).length : 0;
     d = d.replace('<details class="partner">', '<details class="partner" name="empfehlung">');
+    // Amazon: eigenes Fenster mit Linkkarten – der Storefront (aus links.md) und die Amazon-Startseite (bisheriger Shoplink)
+    if (marke === 'Amazon') {
+      const logo = d.match(/class="partner-logo" src="([^"]+)"/)?.[1] || 'products/amazon-logo.svg';
+      d = d.replace(/<a class="partner-product"([\s\S]*?)<\/a>/g, (m, rest) => `<a class="partner-product partner-link"${rest.replace('Produkt ansehen', 'Storefront ansehen')}</a>`);
+      const start = d.match(/<p class="partner-shop">\s*(?:<span>[\s\S]*?<\/span>\s*)?<a href="([^"]+)" rel="([^"]+)">/);
+      if (start) {
+        const karte = `<li><a class="partner-product partner-link" href="${start[1]}" rel="${start[2]}">\n              <img src="${logo}" alt="" loading="lazy" decoding="async">\n              <span class="partner-product-copy">\n                <strong>Amazon-Startseite</strong>\n                <small>Über meinen Partnerlink bei Amazon einkaufen.</small>\n                <span class="partner-product-link">Zu Amazon ↗</span>\n              </span>\n            </a></li>`;
+        d = d.replace(/\s*<p class="partner-shop">[\s\S]*?<\/p>/, '');
+        d = d.includes('<ul class="partner-products">') ? d.replace(/(<ul class="partner-products">[\s\S]*?)(\s*<\/ul>)/, (m, a2, b2) => `${a2}\n            ${karte}${b2}`) : d.replace('<div class="partner-content">', () => `<div class="partner-content">\n          <ul class="partner-products">\n            ${karte}\n          </ul>`);
+      }
+      return d;
+    }
     if (produkte.length) d = d.replace('<span class="partner-labels">', () => `<span class="partner-bilder" aria-hidden="true">${produkte.slice(0, 3).map((b) => `<img src="${b}" alt="" loading="lazy" decoding="async">`).join('')}</span><span class="partner-labels"><span class="partner-zahl">${produkte.length} Produkte</span>`);
     const extra = [code && `<button type="button" class="partner-code" data-code="${code}">Code <strong>${code}</strong> kopieren</button>`, treffer && `<a class="partner-rezepte" href="rezepte/?q=${wort}">${treffer} Rezepte mit Ninja-Geräten ansehen →</a>`].filter(Boolean).join('');
     return extra ? d.replace(/<\/div>\s*<\/details>$/, () => `  <p class="partner-extra">${extra}</p>\n        </div>\n      </details>`) : d;
   });
+  h = h.replace('<div class="partner-list">', '<div class="partner-list kacheln">'); // Empfehlungen als Karten, das Fenster klappt darunter auf (schlicht.js)
   h = h.replace(/\n\s*<\/main>/, '\n    </div>\n  </main>');
   return mitLeiste(h, '', 'start');
 }
@@ -89,7 +102,7 @@ async function koopseite(h) {
   }
   muss(karten.length >= 3, 'Rezepte für den Fächer');
   h = h.replace(/<div class="portrait">([\s\S]*?)<\/div>\s*<div class="profile-copy">\s*(<p class="mk-kicker">[\s\S]*?<\/p>)\s*(<h1[\s\S]*?<\/h1>)\s*(<p class="tagline">[\s\S]*?<\/p>)([\s\S]*?)<p class="mk-actions">([\s\S]*?)<\/p>\s*<\/div>/,
-    (_, bild, kick, name, tag, rest, knopf) => `<div class="person">${kick}<div class="portrait">${bild}</div><div class="profile-copy"><div class="namen">${name}${tag}</div>${rest}<div class="knoepfe">${knopf.replace('mk-button', 'knopf')}<a class="koop-zahlen" href="#mk-reach">Zahlen ansehen</a></div></div></div>\n        <div class="koop-faecher">${macheFaecher(karten, 'Beliebte Rezept-Videos')}<p class="koop-unter">Meine beliebtesten Rezepte auf Instagram</p></div>`);
+    (_, bild, kick, name, tag, rest, knopf) => `<div class="person">${kick}<div class="portrait">${bild}</div><div class="profile-copy"><div class="namen">${name}${tag}</div>${rest}<div class="knoepfe">${knopf.replace('mk-button', 'knopf')}<a class="koop-zahlen" href="#mk-reach">Zahlen ansehen</a></div></div></div>\n        <div class="koop-faecher">${macheFaecher(karten, 'Beliebte Rezept-Videos', false, true)}<p class="koop-unter">Meine beliebtesten Rezepte auf Instagram</p></div>`);
   muss(h.includes('koop-faecher'), 'Kopfbereich');
   h = h.replace(/(<section class="hero"[\s\S]*?<\/section>)/, (_, x) => x + '\n    <div class="blatt">').replace(/\n\s*<\/main>/, '\n    </div>\n  </main>');
   h = h.replace(/<article class="mk-partner">[\s\S]*?<\/article>/g, (a) => { const n = (a.match(/<li>/g) || []).length; return a.replace('class="mk-partner"', `class="mk-partner ${n > 2 ? 'breit' : 'schmal'}" data-n="${n}"`).replace(/\s*<ul class="feed-grid mk-examples">\s*<\/ul>/, ''); });
