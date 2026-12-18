@@ -124,6 +124,7 @@ for (const d of ['', 'rezepte', 'kooperationen']) {
   for (const f of (await readdir(path.join(SRC, d))).filter((x) => x.endsWith('.html'))) {
     const roh = await readFile(path.join(SRC, d, f), 'utf8');
     if (roh.includes('schlicht.css')) { gleich++; continue; } // schon aufgefrischt (zweiter Lauf)
+    if (roh.includes('http-equiv="refresh"')) continue; // reine Weiterleitung, braucht kein Design
     let h = null;
     try {
       if (!d && f === 'index.html') h = startseite(roh);

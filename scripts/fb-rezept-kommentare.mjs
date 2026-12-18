@@ -47,6 +47,14 @@ export function ersteZeile(text) {
   return String(text || '').split(/\r?\n/).map((z) => z.trim()).find(Boolean) || '';
 }
 
+// Wie ersteZeile, überspringt aber reine Kennzeichnungen („WERBUNG | AD – Affiliate-Link“). Diese Zeile ist bei
+// vielen Werbe-Reels gleich und darf deshalb nie über das Rezept entscheiden.
+const KENNZEICHNUNG = /^(?:(?:unbezahlte|werbung|anzeige|ad|affiliate|link|kooperation|gewinnspiel)(?: |$))+$/;
+export function titelZeile(text) {
+  return String(text || '').split(/\r?\n/).map((z) => z.trim())
+    .find((z) => normalisiere(z) && !KENNZEICHNUNG.test(normalisiere(z))) || '';
+}
+
 // Sucht den Zuordnungseintrag zum Reel-Text. Zuerst exakter Vergleich der ersten Zeile,
 // sonst muss der Anfangstext (mind. 15 Zeichen) eindeutig im Reel-Text vorkommen.
 export function findeRezept(beschreibung, zuordnung) {
@@ -69,13 +77,13 @@ export function crosspostIndex(quelle, rezepte) {
   const index = [];
   for (const q of quelle) {
     const r = rezepte.find((x) => (x.links || []).includes(q.permalink));
-    if (r && q.caption) index.push({ anfang: ersteZeile(q.caption), url: `https://juka-cooking.de/rezepte/${r.slug}.html` });
+    if (r && q.caption) index.push({ anfang: titelZeile(q.caption), url: `https://juka-cooking.de/rezepte/${r.slug}.html` });
   }
   return index;
 }
 
 export function findeCrosspost(beschreibung, index) {
-  const kopf = normalisiere(ersteZeile(beschreibung));
+  const kopf = normalisiere(titelZeile(beschreibung));
   if (kopf.length < 10) return null;
   const urls = [...new Set(index.filter((e) => normalisiere(e.anfang) === kopf).map((e) => e.url))];
   return urls.length === 1 ? urls[0] : null;
@@ -89,7 +97,7 @@ export function plane(reel, kommentare, zuordnung, crossposts = []) {
     if (vorhanden) return { aktion: 'nichts', grund: 'Rezept-Kommentar schon vorhanden' };
     // Zuerst Instagram-Quelle, sonst exakt gleiche erste Zeile in data/facebook-reels.json
     // (dort lassen sich Crossposts auch von Hand einem Rezept zuordnen).
-    const kopf = normalisiere(ersteZeile(text));
+    const kopf = normalisiere(titelZeile(text));
     const vonHand = [...new Set(zuordnung.filter((e) => kopf.length >= 10 && normalisiere(e.anfang) === kopf).map((e) => e.rezept))];
     const url = findeCrosspost(text, crossposts) || (vonHand.length === 1 ? vonHand[0] : null);
     if (url) return { aktion: 'kommentieren', url, crosspost: true };

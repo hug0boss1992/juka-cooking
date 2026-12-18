@@ -1,6 +1,6 @@
 // Kennzeichnungen wie „Werbung | Kooperation mit @marke“, „Anzeige/Werbung“ oder
 // „Gewinnspiel | Werbung“ am Anfang einer Beschreibung.
-const label = String.raw`(?:(?:unbezahlte\s+)?werbung|anzeige|affiliate[- ]link|gewinnspiel|kooperation(?:\s+mit)?)`;
+const label = String.raw`(?:(?:unbezahlte\s+)?werbung|anzeige|ad|affiliate[- ]link|gewinnspiel|kooperation(?:\s+mit)?)`;
 const labelPrefix = new RegExp(String.raw`^\s*${label}\b\s*(?:[|:/–-]\s*)?`, 'iu');
 const adWord = /\b(?:werbung|anzeige|affiliate[- ]link|kooperation)\b/iu;
 const notAd = /\bkeine\s+(?:werbung|anzeige|kooperation)\b/iu;

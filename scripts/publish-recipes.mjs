@@ -50,9 +50,27 @@ const titles = {
   'wuerziger-penne-bolognese-auflauf-aus-meiner-ninja-crispipro': 'Würziger Penne-Bolognese-Auflauf aus der Ninja CRISPi',
 };
 
+// Alte Adressen, die schon verlinkt waren (z. B. in Facebook-Kommentaren): leiten auf die neue Rezeptseite weiter.
+const umleitungen = {
+  ad: 'spicy-garlic-shrimp-konjac-noodles',
+};
+const umleitungsSeite = (ziel) => `<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url=${ziel}.html">
+  <link rel="canonical" href="https://juka-cooking.de/rezepte/${ziel}.html">
+  <title>Rezept ist umgezogen | Juka Cooking</title>
+</head>
+<body><p><a href="${ziel}.html">Hier geht es zum Rezept</a></p></body>
+</html>
+`;
+
 // Kategorien für die Filter auf der Rezeptseite.
 const groups = [
-  ['pasta', 'Pasta & Nudeln', /pasta|nudel|tagliatelle|penne|orzo|gnocchi|spaghetti|tortellini|rigatoni|farfalle|fusilli/i],
+  ['pasta', 'Pasta & Nudeln', /pasta|nudel|tagliatelle|penne|orzo|gnocchi|spaghetti|tortellini|rigatoni|farfalle|fusilli|noodles/i],
   ['auflauf', 'Aufläufe', /auflauf|ofen-pasta|gratin/i],
   ['schnell', 'Schnell (bis 20 Min.)', null],
   ['kartoffel', 'Kartoffeln', /kartoffel/i],
@@ -458,6 +476,9 @@ export async function publishRecipes({ drafts = false, target: targetDir = file(
   await rm(target, { recursive: true, force: true });
   await mkdir(target, { recursive: true });
   for (const r of recipes) await writeFile(new URL(`${r.slug}.html`, target), recipePage(r, recipes));
+  for (const [alt, ziel] of Object.entries(umleitungen)) {
+    if (recipes.some((r) => r.slug === ziel) && !recipes.some((r) => r.slug === alt)) await writeFile(new URL(`${alt}.html`, target), umleitungsSeite(ziel));
+  }
   await writeFile(new URL('index.html', target), indexPage(recipes));
   // Für Startseite und Beitragskarten: nur Rang, keine Aufrufzahlen.
   const summary = recipes.map((r) => ({ slug: r.slug, title: r.title, image: r.image, rank: r.rank, minutes: r.minutes || null, links: r.links }));
