@@ -3,7 +3,7 @@
   "stand": {
     "instagram": "17. August bis 16. November 2026",
     "instagram30Tage": "18. November bis 17. Dezember 2026",
-    "tiktok": "Follower und Likes: Stand 18. Dezember 2026 · übrige Werte: TikTok Studio, 19. November 2026",
+    "tiktok": "TikTok Studio, 18. Dezember 2026",
     "facebook": "Follower: Stand 18. Dezember 2026 · Facebook-Statistik, 18. November bis 17. Dezember 2026",
     "instagramFollower": "18. Dezember 2026"
   },
@@ -34,14 +34,13 @@
     "profil": "https://www.tiktok.com/@juka.cooking",
     "follower": 29700,
     "likes": 901500,
-    "aufrufe12Monate": 37200000,
-    "aufrufe60Tage": 8500000,
-    "wachstumAufrufe60Tage": 36.9,
-    "neueZuschauer60Tage": 4200000,
-    "geteilt12Monate": 228700,
-    "profilaufrufe12Monate": 113700,
-    "anteilFuerDich": 86.1,
-    "anteilSuche": 11.9,
+    "aufrufe12Monate": 41600000,
+    "aufrufe60Tage": 8200000,
+    "wachstumAufrufe60Tage": 1.3,
+    "neueZuschauer60Tage": 2800000,
+    "wachstumNeueZuschauer60Tage": 35.1,
+    "geteilt12Monate": 262400,
+    "profilaufrufe12Monate": 122100,
     "topVideos": [
       3700000,
       3400000,
@@ -104,9 +103,9 @@
       ]
     },
     "tiktok": {
-      "quelle": "TikTok-Follower, Stand 19. November 2026",
-      "frauen": 70,
-      "maenner": 29,
+      "quelle": "TikTok-Follower, Stand 18. Dezember 2026",
+      "frauen": 53,
+      "maenner": 46,
       "alter": [
         {
           "gruppe": "18–24",
@@ -114,45 +113,45 @@
         },
         {
           "gruppe": "25–34",
-          "anteil": 23.7
+          "anteil": 24.1
         },
         {
           "gruppe": "35–44",
-          "anteil": 30.5
+          "anteil": 30.4
         },
         {
           "gruppe": "45–54",
-          "anteil": 24.8
+          "anteil": 24.3
         },
         {
           "gruppe": "55+",
-          "anteil": 14.2
+          "anteil": 14.4
         }
       ],
       "laender": [
         {
           "land": "Deutschland",
-          "anteil": 38.7
+          "anteil": 40.2
         },
         {
           "land": "Frankreich",
-          "anteil": 7.1
+          "anteil": 7.2
         },
         {
           "land": "Rumänien",
-          "anteil": 5.4
+          "anteil": 5.0
         },
         {
           "land": "Bulgarien",
-          "anteil": 4.8
+          "anteil": 4.4
         },
         {
           "land": "Polen",
-          "anteil": 3.8
+          "anteil": 3.5
         }
       ]
     },
-    "hinweisAusland": "Auf beiden Plattformen leben rund 39 % der Follower in Deutschland, der Rest verteilt sich auf viele Länder. Meine Videos und Rezepte sind auf Deutsch. Wer nur in Deutschland verkauft, erreicht also vor allem diesen Teil und die Deutschsprachigen in den übrigen Ländern."
+    "hinweisAusland": "Auf beiden Plattformen leben rund 40 % der Follower in Deutschland, der Rest verteilt sich auf viele Länder. Meine Videos und Rezepte sind auf Deutsch. Wer nur in Deutschland verkauft, erreicht also vor allem diesen Teil und die Deutschsprachigen in den übrigen Ländern."
   },
   "partner": [
     {

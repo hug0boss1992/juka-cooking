@@ -88,7 +88,7 @@ function page(data, feed, { preview, withPrices, priceIdeas }) {
     stat(de(tt.follower), 'Follower', `${de(tt.likes)} Likes insgesamt`),
     stat(big(tt.aufrufe12Monate), 'Video-Aufrufe', 'letzte 12 Monate'),
     stat(big(tt.aufrufe60Tage), 'Video-Aufrufe', `letzte 60 Tage, +${de(tt.wachstumAufrufe60Tage, 1)} %`),
-    stat(big(tt.neueZuschauer60Tage), 'neue Zuschauer', `letzte 60 Tage, ${de(tt.anteilFuerDich, 1)} % über „Für dich“`),
+    stat(big(tt.neueZuschauer60Tage), 'neue Zuschauer', `letzte 60 Tage, +${de(tt.wachstumNeueZuschauer60Tage, 1)} %`),
     stat(tt.topVideos.map((v) => de(v / 1e6, 1)).join(' · '), 'Mio. Aufrufe', 'die drei stärksten Videos'),
     tt.durchschnittAufrufe ? stat(de(tt.durchschnittAufrufe), 'Aufrufe pro Video', 'Durchschnitt') : stat(big(tt.geteilt12Monate), 'mal geteilt', 'letzte 12 Monate'),
   ].join('\n          ');
