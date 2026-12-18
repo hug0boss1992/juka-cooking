@@ -2,8 +2,10 @@
   "_hinweis": "Daten für juka-cooking.de/kooperationen. Erzeugt wird die Seite mit: node scripts/build-mediakit.mjs. Der Statistik-Bot aktualisiert die Zahlen hier monatlich. null bedeutet: Wert fehlt noch (in der Vorschau als Platzhalter markiert, auf der Live-Seite ausgeblendet).",
   "stand": {
     "instagram": "17. August bis 16. November 2026",
-    "tiktok": "TikTok Studio, 19. November 2026",
-    "instagramFollower": "13. Dezember 2026"
+    "instagram30Tage": "18. November bis 17. Dezember 2026",
+    "tiktok": "Follower und Likes: Stand 18. Dezember 2026 · übrige Werte: TikTok Studio, 19. November 2026",
+    "facebook": "Follower: Stand 18. Dezember 2026 · Facebook-Statistik, 18. November bis 17. Dezember 2026",
+    "instagramFollower": "18. Dezember 2026"
   },
   "kopf": {
     "name": "Justyna",
@@ -13,11 +15,12 @@
   },
   "instagram": {
     "profil": "https://www.instagram.com/juka.cooking/",
-    "follower": 24219,
-    "wachstumQuartal": 98,
-    "erreichteKonten": 4800000,
+    "follower": 25192,
+    "followerBeholdVeraltet": 24219,
+    "neueFollower30Tage": 4619,
+    "erreichteKonten30Tage": 4274164,
     "nichtFollowerAnteil": 99.7,
-    "impressionen": 8300000,
+    "aufrufe30Tage": 7574249,
     "medianWiedergaben": 12400,
     "oberesViertelAb": 94000,
     "reelsUeber1Mio": 3,
@@ -29,8 +32,8 @@
   },
   "tiktok": {
     "profil": "https://www.tiktok.com/@juka.cooking",
-    "follower": 27000,
-    "likes": 744000,
+    "follower": 29700,
+    "likes": 901500,
     "aufrufe12Monate": 37200000,
     "aufrufe60Tage": 8500000,
     "wachstumAufrufe60Tage": 36.9,
@@ -45,6 +48,14 @@
       2400000
     ],
     "durchschnittAufrufe": null
+  },
+  "facebook": {
+    "profil": "https://www.facebook.com/profile.php?id=61595342722321",
+    "follower": 1971,
+    "neueFollower30Tage": 1871,
+    "aufrufe30Tage": 1600000,
+    "betrachter30Tage": 952618,
+    "nichtFollowerAnteil": 99.3
   },
   "zielgruppe": {
     "instagram": {

@@ -20,6 +20,10 @@
 .mk-platform h3 a { text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .mk-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
 .mk-stats-two { max-width: 36rem; }
+/* Facebook: drei Werte über die ganze Breite */
+.mk-platform-breit { grid-column: 1 / -1; }
+.mk-platform-breit .mk-stat:last-child { grid-column: 1 / -1; }
+@media (min-width: 48rem) { .mk-platform-breit .mk-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mk-platform-breit .mk-stat:last-child { grid-column: auto; } }
 .mk-stat {
   display: grid; align-content: start; gap: 0.15rem; padding: 0.9rem 1rem;
   border: 1px solid var(--line); border-radius: 0.85rem; background: var(--paper);

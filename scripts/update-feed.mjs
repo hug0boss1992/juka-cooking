@@ -155,6 +155,10 @@ export async function updateFollowers(count, file = mediakitFile, today = new Da
   if (!Number.isInteger(count) || count <= 0) return false;
   const data = JSON.parse(await readFile(file, 'utf8'));
   if (data.instagram?.follower === count) return false;
+  // Von Hand eingetragene, neuere Zahl nicht mit dem alten Behold-Wert überschreiben. Sobald Behold
+  // einen neuen Wert liefert, gilt wieder der automatische Abruf.
+  if (data.instagram.followerBeholdVeraltet === count) return false;
+  delete data.instagram.followerBeholdVeraltet;
   data.instagram.follower = count;
   data.stand.instagramFollower = today.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Berlin' });
   await writeFile(file, `${JSON.stringify(data, null, 2)}\n`);

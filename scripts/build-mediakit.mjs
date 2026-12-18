@@ -60,6 +60,7 @@ const bar = (value, max = 100) => `<svg class="mk-bar" viewBox="0 0 100 10" pres
 function page(data, feed, { preview, withPrices, priceIdeas }) {
   const ig = data.instagram;
   const tt = data.tiktok;
+  const fb = data.facebook;
   const zg = data.zielgruppe;
   // Fehlender Wert: in der Vorschau sichtbar markiert, live ausgeblendet.
   const todo = (label, hint) => (preview ? `<div class="mk-stat mk-todo"><span class="mk-todo-tag">Fehlt noch</span><strong>${esc(label)}</strong><small>${esc(hint)}</small></div>` : '');
@@ -75,9 +76,9 @@ function page(data, feed, { preview, withPrices, priceIdeas }) {
   </div>` : '';
 
   const igStats = [
-    stat(de(ig.follower), 'Follower', `+${ig.wachstumQuartal} % im letzten Quartal`),
-    stat(big(ig.erreichteKonten), 'erreichte Konten', `letztes Quartal, ${de(ig.nichtFollowerAnteil, 1)} % davon keine Follower`),
-    stat(big(ig.impressionen), 'Impressionen', 'letztes Quartal'),
+    stat(de(ig.follower), 'Follower', `+${de(ig.neueFollower30Tage)} in 30 Tagen`),
+    stat(big(ig.erreichteKonten30Tage), 'erreichte Konten', `letzte 30 Tage, ${de(ig.nichtFollowerAnteil, 1)} % davon keine Follower`),
+    stat(big(ig.aufrufe30Tage), 'Aufrufe', 'letzte 30 Tage'),
     stat(de(ig.medianWiedergaben), 'Wiedergaben pro Reel', 'typisches Reel (Median)'),
     stat(`über ${de(ig.oberesViertelAb)}`, 'Wiedergaben', 'bei jedem vierten Reel'),
     stat(String(ig.reelsUeber1Mio), 'Reels über 1 Mio.', `${ig.reelsUeber100k} Reels über 100.000`),
@@ -90,6 +91,12 @@ function page(data, feed, { preview, withPrices, priceIdeas }) {
     stat(big(tt.neueZuschauer60Tage), 'neue Zuschauer', `letzte 60 Tage, ${de(tt.anteilFuerDich, 1)} % über „Für dich“`),
     stat(tt.topVideos.map((v) => de(v / 1e6, 1)).join(' · '), 'Mio. Aufrufe', 'die drei stärksten Videos'),
     tt.durchschnittAufrufe ? stat(de(tt.durchschnittAufrufe), 'Aufrufe pro Video', 'Durchschnitt') : stat(big(tt.geteilt12Monate), 'mal geteilt', 'letzte 12 Monate'),
+  ].join('\n          ');
+
+  const fbStats = [
+    stat(de(fb.follower), 'Follower', `+${de(fb.neueFollower30Tage)} in 30 Tagen`),
+    stat(big(fb.aufrufe30Tage), 'Aufrufe', `letzte 30 Tage, ${de(fb.nichtFollowerAnteil, 1)} % nicht von Followern`),
+    stat(de(fb.betrachter30Tage), 'Betrachter', 'letzte 30 Tage'),
   ].join('\n          ');
 
   const rows = (items, key, labelKey, max = 40) => items.map((x) => `<li><span>${esc(x[labelKey])}</span>${bar(x[key], max)}<b>${pct(x[key])}</b></li>`).join('\n              ');
@@ -164,7 +171,7 @@ function page(data, feed, { preview, withPrices, priceIdeas }) {
           <p class="mk-kicker">Mediakit · Kooperationen</p>
           <h1 id="mk-title">${esc(data.kopf.name)}</h1>
           <p class="tagline">${esc(data.kopf.rolle)}.</p>
-          <p class="handle">@juka.cooking · Instagram &amp; TikTok</p>
+          <p class="handle">@juka.cooking · Instagram, TikTok &amp; Facebook</p>
           <p class="bio">${esc(data.kopf.claim)} ${esc(data.kopf.text)}</p>
           <p class="mk-actions"><a class="mk-button" href="${esc(mail)}">Kooperation anfragen</a></p>
         </div>
@@ -179,7 +186,7 @@ function page(data, feed, { preview, withPrices, priceIdeas }) {
           <div class="mk-stats">
           ${igStats}
           </div>
-          <p class="mk-source">Instagram-Statistik, ${esc(data.stand.instagram)}${data.stand.instagramFollower ? ` · Follower: Stand ${esc(data.stand.instagramFollower)}, täglich aktualisiert` : ''}</p>
+          <p class="mk-source">Follower: Stand ${esc(data.stand.instagramFollower)} · Konten und Aufrufe: ${esc(data.stand.instagram30Tage)} · Reel-Werte: ${esc(data.stand.instagram)}</p>
         </div>
         <div class="mk-platform">
           <h3><a href="${esc(tt.profil)}">TikTok</a></h3>
@@ -188,6 +195,13 @@ function page(data, feed, { preview, withPrices, priceIdeas }) {
           </div>
           <p class="mk-source">${esc(data.stand.tiktok)}</p>
         </div>
+        <div class="mk-platform mk-platform-breit">
+          <h3><a href="${esc(fb.profil)}">Facebook</a></h3>
+          <div class="mk-stats">
+          ${fbStats}
+          </div>
+          <p class="mk-source">${esc(data.stand.facebook)}</p>
+        </div>
       </div>
     </section>
 
@@ -195,11 +209,11 @@ function page(data, feed, { preview, withPrices, priceIdeas }) {
       <div class="wrap mk-section">
         <h2 id="mk-engagement">Interaktion</h2>
         <div class="mk-stats mk-stats-two">
-          ${stat(pct(ig.speicherrate), 'Speicherrate', `${de(ig.gespeichertQuartal)}-mal gespeichert im letzten Quartal`)}
-          ${stat(pct(ig.teilrate), 'Teilrate', `${de(ig.geteiltQuartal)}-mal geteilt im letzten Quartal`)}
+          ${stat(pct(ig.speicherrate), 'Speicherrate', `${de(ig.gespeichertQuartal)}-mal gespeichert`)}
+          ${stat(pct(ig.teilrate), 'Teilrate', `${de(ig.geteiltQuartal)}-mal geteilt`)}
         </div>
         <p class="mk-lead">Meine Rezepte werden fast so oft gespeichert wie geliked. Die Leute wollen das Gericht nachkochen, und das Produkt im Video landet mit in der Merkliste.</p>
-        <p class="mk-source">Anteil an allen Reel-Wiedergaben auf Instagram</p>
+        <p class="mk-source">Anteil an allen Reel-Wiedergaben auf Instagram, ${esc(data.stand.instagram)}</p>
       </div>
     </section>
 
