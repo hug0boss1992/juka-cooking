@@ -5,7 +5,7 @@
     "instagram30Tage": "18. November bis 17. Dezember 2026",
     "tiktok": "TikTok Studio, 18. Dezember 2026",
     "facebook": "Follower: Stand 18. Dezember 2026 · Facebook-Statistik, 18. November bis 17. Dezember 2026",
-    "instagramFollower": "18. Dezember 2026"
+    "instagramFollower": "23. Dezember 2026"
   },
   "kopf": {
     "name": "Justyna",
@@ -15,8 +15,7 @@
   },
   "instagram": {
     "profil": "https://www.instagram.com/juka.cooking/",
-    "follower": 25192,
-    "followerBeholdVeraltet": 24219,
+    "follower": 25385,
     "neueFollower30Tage": 4619,
     "erreichteKonten30Tage": 4274164,
     "nichtFollowerAnteil": 99.7,
@@ -139,7 +138,7 @@
         },
         {
           "land": "Rumänien",
-          "anteil": 5.0
+          "anteil": 5
         },
         {
           "land": "Bulgarien",
