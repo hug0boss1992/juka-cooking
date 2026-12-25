@@ -9,6 +9,7 @@
 // Das Hochladen bricht deshalb nie an diesem Schritt ab.
 import { readFile, writeFile, mkdir, readdir, copyFile } from 'node:fs/promises';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -131,6 +132,13 @@ function rezeptseite(h, f) {
   return mitLeiste(h, '../', '');
 }
 
+// Versionsmarke je Design-Datei (aus ihrem Inhalt): Ändert sich eine Datei, ändert sich ihre Adresse, und Browser laden sie neu,
+// statt eine alte Fassung aus dem Zwischenspeicher zu zeigen (25.12.2026: Handy zeigte nach dem Hochladen noch die alte Ansicht).
+const TEILDATEIEN = [['', ['schlicht.css', 'schlicht.js', 'frueh.js']], ['rezepte', ['rezepte-neu.css', 'rezepte-neu.js']], ['kooperationen', ['koop-neu.css', 'koop-neu.js']]];
+const marke = {};
+for (const [, dateien] of TEILDATEIEN) for (const f of dateien) marke[f] = createHash('sha1').update(await readFile(path.join(TEILE, f))).digest('hex').slice(0, 10);
+const mitMarke = (h) => h.replace(/\b(href|src)="((?:\.\.\/)?(schlicht\.css|schlicht\.js|frueh\.js|rezepte-neu\.css|rezepte-neu\.js|koop-neu\.css|koop-neu\.js))"/g, (m, a, weg, f) => `${a}="${weg}?v=${marke[f]}"`);
+
 let fertig = 0, gleich = 0;
 for (const d of ['', 'rezepte', 'kooperationen']) {
   await mkdir(path.join(OUT, d), { recursive: true });
@@ -149,9 +157,9 @@ for (const d of ['', 'rezepte', 'kooperationen']) {
     h = h.replace(/<a\b([^>]*\bhref="https?:\/\/[^"]*"[^>]*)>/g, (m, at) => (/\btarget=/.test(at) || /juka-cooking\.de/.test(at) ? m : `<a${/\brel=/.test(at) ? at : at + ' rel="noopener"'} target="_blank">`));
     // Läuft vor dem ersten Bild (siehe frueh.js)
     h = h.replace(/(\n\s*)(<link rel="stylesheet" href="(?:\.\.\/)?styles\.css">)/, (m, e, l) => `${e}<script src="${d ? '../' : ''}frueh.js"></script>${e}${l}`);
-    await writeFile(path.join(OUT, d, f), h); fertig++;
+    await writeFile(path.join(OUT, d, f), mitMarke(h)); fertig++;
   }
 }
-for (const [ordner, dateien] of [['', ['schlicht.css', 'schlicht.js', 'frueh.js']], ['rezepte', ['rezepte-neu.css', 'rezepte-neu.js']], ['kooperationen', ['koop-neu.css', 'koop-neu.js']]])
+for (const [ordner, dateien] of TEILDATEIEN)
   for (const f of dateien) await copyFile(path.join(TEILE, f), path.join(OUT, ordner, f));
 console.log(`Aufgefrischt: ${fertig} Seiten${gleich ? `, ${gleich} waren es schon` : ''}${warnungen.length ? `, ${warnungen.length} unverändert gelassen` : ''} → ${path.relative(ROOT, OUT) || '.'}`);
