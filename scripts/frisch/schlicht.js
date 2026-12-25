@@ -112,6 +112,13 @@ if (feld && !reduced) {
 
 // ---- Empfehlungen als Karten: Die vier Karten bleiben an ihrem Platz. Die gewählte hebt sich an, darunter klappt ein Fenster
 // mit ihren Produkten in 3D auf (Kadir, 18.12.2026: kein Umspringen, kein Überblenden). Ohne JavaScript öffnet die Karte wie ein normales <details>.
+// Handy (Justyna, 25.12.2026): Empfehlungen in der alten Listenform statt Karten, und direkt beim Öffnen der Seite sichtbar –
+// dafür rückt der Foto-Fächer aus dem Kopfbereich unter die Empfehlungen.
+if (matchMedia('(max-width: 36rem)').matches) {
+  document.querySelector('.partner-list.kacheln')?.classList.remove('kacheln');
+  const box = document.querySelector('.hero .faecher-box'), emp = document.querySelector('#empfehlungen');
+  if (box && emp) { const u = document.createElement('section'); u.className = 'wrap faecher-unten'; u.append(box); emp.after(u); }
+}
 const kacheln = document.querySelector('.partner-list.kacheln');
 if (kacheln) {
   const alle = [...kacheln.querySelectorAll('details.partner')];

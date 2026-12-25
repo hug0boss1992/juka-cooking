@@ -314,3 +314,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 /* Kopfbereich ohne Foto-Fächer (Kooperationsseite): eine Spalte, Text darf breiter laufen */
 .profile:not(:has(.faecher)) { grid-template-columns: minmax(0, 1fr); } .profile:not(:has(.faecher)) .person { justify-content: start; max-width: 52rem; }
 .profile:not(:has(.faecher)) .person .bio { max-width: 46rem; }
+
+/* Handy: Kopfbereich nur mit Justyna, die Empfehlungen (Listenform) beginnen direkt darunter; der Fächer steht unter den Empfehlungen */
+.faecher-unten { padding-block: 1.6rem 1.8rem; }
+@media (max-width: 36rem) {
+  .profile:not(:has(.faecher)) { padding-block: 1.1rem 1.5rem; }
+  .profile:not(:has(.faecher)) .bio { margin-top: .5rem; }
+  .blatt > #empfehlungen { padding-top: 1.3rem; }
+}
