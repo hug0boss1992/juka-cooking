@@ -5,6 +5,11 @@ const headings = new Map([['## Bio', 'bio'], ['## Links', 'links'], ['## Partner
 const linkLine = /^-\s+(?:(.*?)\s+)?\[([^\]]+)\]\((\S+)\)(?:\s+[–-]\s+(.+))?$/u;
 const productImage = /^!\[\]\((products\/[a-z0-9][a-z0-9._-]*\.(?:webp|avif|jpe?g|png|svg))\)$/i;
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+// Ablaufdatum: Eine Partnerzeile oder ein einzelner Rabattcode mit „(bis 31.12.2026)“ gilt bis einschließlich dieses Tages
+// (deutsche Zeit) und fällt danach beim täglichen Neubau von selbst weg. Die Klammer selbst erscheint nicht auf der Seite.
+const heute = process.env.HEUTE || new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+const frist = /\s*\(bis (\d{1,2})\.(\d{1,2})\.(\d{4})\)/;
+const abgelaufen = (text) => { const m = frist.exec(text); return !!m && heute > `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`; };
 const escape = (value) => value.replace(/[&<>"']/g, (character) => entities[character]);
 const profileIcons = new Map([
   ['instagram', `<rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
@@ -20,7 +25,7 @@ function readContent(source) {
   let section;
   let partner;
   for (const [index, entry] of source.split(/\r?\n/).entries()) {
-    const line = entry.trim();
+    let line = entry.trim();
     if (headings.has(line)) {
       section = headings.get(line);
       if (sections.has(section)) throw new Error(`links.md, Zeile ${index + 1}: Dieser Abschnitt ist doppelt vorhanden.`);
@@ -49,9 +54,15 @@ function readContent(source) {
       continue;
     }
 
+    if (section === 'partners' && !line.startsWith('- Rabattcode: ') && frist.test(line)) {
+      if (abgelaufen(line)) continue;
+      line = line.replace(frist, '');
+    }
+
     if (section === 'partners' && partner && line.startsWith('- Rabattcode: ')) {
       // Mehrere Codes (z. B. für eine Aktion) mit „ + “ trennen: - Rabattcode: JUKA + ADVENT + XMAS
-      const codes = line.slice(14).split(/\s*\+\s*/);
+      const codes = line.slice(14).split(/\s*\+\s*/).filter((code) => !abgelaufen(code)).map((code) => code.replace(frist, ''));
+      if (!codes.length && !partner.discountCode) continue; // alle Codes abgelaufen
       if (!codes.every((code) => /^[a-z0-9][a-z0-9-]*$/i.test(code)) || partner.discountCode) {
         throw new Error(`links.md, Zeile ${index + 1}: Verwende einmal pro Partner - Rabattcode: DEIN-CODE (mehrere mit +).`);
       }

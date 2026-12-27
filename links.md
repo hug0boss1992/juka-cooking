@@ -6,6 +6,8 @@ Ein Produkt mit Bild ergänzen: `- ![](products/produkt.webp) [Produktname](http
 
 Eine Angebotskarte beginnt mit `- Angebot:`, gefolgt von Bild und Link wie bei einer Produktkarte. Ein Rabattcode neben „Anzeige“ steht in einer Zeile wie `- Rabattcode: DEIN-CODE`, mehrere Codes mit `+` getrennt (`- Rabattcode: JUKA + ADVENT`).
 
+Ein Ablaufdatum: Steht am Ende einer Zeile oder hinter einem einzelnen Code `(bis 31.12.2026)`, gilt die Zeile oder der Code bis einschließlich dieses Tages und verschwindet danach von selbst. Die Klammer erscheint nicht auf der Seite.
+
 ## Bio
 
 Einfache Rezepte für jeden Tag.
@@ -32,8 +34,8 @@ UGC & Kooperationen mit Marken, die ich wirklich nutze.
 ### Prozis
 
 - Logo: ![](products/prozis-logo.svg)
-- Rabattcode: JUKA + XMAS
-- Angebot: ![](products/prozis-xmas-mystery-gift.webp) [Prozis Xmas-Geschenk](https://prozis.com/de/de?ot=AFFDE2356) – Kostenloses Geschenk zur Bestellung mit dem Code XMAS, solange die Aktion bei Prozis läuft.
+- Rabattcode: JUKA + XMAS (bis 31.12.2026)
+- Angebot: ![](products/prozis-xmas-mystery-gift.webp) [Prozis Xmas-Geschenk](https://prozis.com/de/de?ot=AFFDE2356) – Kostenloses Geschenk zur Bestellung mit dem Code XMAS. Gültig bis 31.12. (bis 31.12.2026)
 - ![](products/prozis-choconuts-cashew-himbeere.jpg) [ChocoNuts Cashew, Himbeere & weiße Schokolade](https://prozis.com/25MY0) – Nussriegel mit Cashews, Himbeere und weißer Schokolade, 3 × 50 g.
 - ![](products/prozis-protein-waffeln-original.jpg) [Protein-Waffeln Original · 6 Stück](https://prozis.com/25MY5) – Sechs Protein-Waffeln für Frühstück oder Snack zwischendurch.
 - Shop: [Zum Prozis-Shop](https://prozis.com/25MwN) – Mit dem Code JUKA sparst du 10 %.
