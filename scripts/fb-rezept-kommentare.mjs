@@ -15,10 +15,11 @@
 // dort noch keinen Rezept-Link kommentiert hat, nur bei genau einem Treffer in der Zuordnung und nur,
 // wenn die Rezeptseite erreichbar ist. Alles andere wird gemeldet (Ausgang 1), nie geraten.
 //
-// Crossposts von Instagram (Justynas eigene Reels, ohne Hinweis im Text): Kommentar nur, wenn die erste
-// Textzeile genau zu einem Instagram-Text in data/rezepte-quelle.json passt und dieses Rezept auf der
-// Website veröffentlicht ist (public/rezepte/rezepte.json). Gibt es (noch) keine Rezeptseite, passiert
-// nichts – der nächste Lauf prüft erneut, solange das Reel jünger als 14 Tage ist.
+// Crossposts von Instagram (Justynas eigene Reels, ohne Hinweis im Text): Kommentar nur, wenn der
+// Textanfang (VERGLEICH_ZEICHEN, nicht nur die erste Zeile) genau zu einem Instagram-Text in
+// data/rezepte-quelle.json passt und dieses Rezept auf der Website veröffentlicht ist
+// (public/rezepte/rezepte.json). Hat der Rezept-Bot den Beitrag als Doppel zurückgehalten, wird die
+// vorhandene Rezeptseite verlinkt. Gibt es (noch) keine Rezeptseite, passiert nichts – der nächste Lauf prüft erneut, solange das Reel jünger als 14 Tage ist.
 
 import { readFile, readdir, writeFile, appendFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
@@ -72,20 +73,27 @@ export function findeRezept(beschreibung, zuordnung) {
   return { url: null, grund: urls.length === 0 ? 'kein Eintrag in der Zuordnung' : `mehrdeutig (${urls.length} Rezepte)` };
 }
 
-// Crossposts: erste Zeile des Instagram-Texts → veröffentlichte Rezeptseite.
+// So viele Zeichen (nach normalisiere) müssen bei Crossposts übereinstimmen. Nur die erste Zeile reicht nicht:
+// „Der perfekte Silvester-Snack!“ stand am 26. und 28.12.2026 über zwei verschiedenen Rezepten.
+const VERGLEICH_ZEICHEN = 150;
+export const textAnfang = (text) => normalisiere(text).slice(0, VERGLEICH_ZEICHEN).trim();
+
+// Crossposts: Anfang des Instagram-Texts → veröffentlichte Rezeptseite (bei Doppeln die des Originals).
 export function crosspostIndex(quelle, rezepte) {
+  const seite = (link) => link && rezepte.find((x) => (x.links || []).includes(link));
   const index = [];
   for (const q of quelle) {
-    const r = rezepte.find((x) => (x.links || []).includes(q.permalink));
-    if (r && q.caption) index.push({ anfang: titelZeile(q.caption), url: `https://juka-cooking.de/rezepte/${r.slug}.html` });
+    if (!q.caption || q.status === 'abgelehnt') continue;
+    const r = seite(q.permalink) || seite(q.doppeltVon) || seite(q.moeglichesDoppelVon);
+    if (r) index.push({ anfang: textAnfang(q.caption), url: `https://juka-cooking.de/rezepte/${r.slug}.html` });
   }
   return index;
 }
 
 export function findeCrosspost(beschreibung, index) {
-  const kopf = normalisiere(titelZeile(beschreibung));
-  if (kopf.length < 10) return null;
-  const urls = [...new Set(index.filter((e) => normalisiere(e.anfang) === kopf).map((e) => e.url))];
+  const kopf = textAnfang(beschreibung);
+  if (kopf.length < 40) return null;
+  const urls = [...new Set(index.filter((e) => e.anfang === kopf).map((e) => e.url))];
   return urls.length === 1 ? urls[0] : null;
 }
 
