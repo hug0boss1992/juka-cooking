@@ -47,6 +47,7 @@ const titles = {
   'knusprige-kaese-wienerrollen-aus-dem-ninja-crispi-pro-glas-h': 'Knusprige Käse-Wienerrollen aus der Heißluftfritteuse',
   'coban-salatas-der-erfrischende-klassiker-aus-der-tuerkischen': 'Çoban Salatası – türkischer Bauernsalat',
   'mini-sandwiches-zum-verlieben-3-schnelle-ideen-fuer-brunch-g': 'Mini-Sandwiches – 3 schnelle Ideen',
+  '4-geniale-silvester-fingerfood-ideen-einfach-lecker-ein-echt': '4 geniale Silvester-Fingerfood-Ideen',
   'wuerziger-penne-bolognese-auflauf-aus-meiner-ninja-crispipro': 'Würziger Penne-Bolognese-Auflauf aus der Ninja CRISPi',
 };
 
