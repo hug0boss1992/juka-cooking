@@ -56,6 +56,16 @@ export function sameIngredients(recipe, sources) {
   return undefined;
 }
 
+// Gleicher Titel allein reicht nicht: „Der perfekte Silvester-Snack!“ stand im Dezember 2026 über drei
+// verschiedenen Gerichten. Mindestens die Hälfte der Zutaten der kürzeren Liste muss übereinstimmen.
+export function sameDish(recipe, permalink, sources) {
+  const other = parseRecipe(sources.find((s) => s.permalink === permalink)?.caption);
+  const keys = (r) => new Set((r?.ingredients || []).filter((x) => !/:$/.test(x)).map(ingredientKey).filter(Boolean));
+  const [mine, theirs] = [keys(recipe), keys(other)];
+  const shared = [...mine].filter((x) => theirs.has(x)).length;
+  return shared / Math.max(1, Math.min(mine.size, theirs.size)) >= 0.5;
+}
+
 export async function findNewRecipes() {
   const sources = await readJson(sourceFile, []);
   const captions = await readJson(captionsFile, {});
@@ -69,7 +79,8 @@ export async function findNewRecipes() {
     if (!recipe?.title) continue;
     const entry = { caption: post.caption, permalink: post.permalink, image: post.image, publishedAt: post.publishedAt, status: 'entwurf', gefundenAm: new Date().toISOString().slice(0, 10) };
     // Reposts haben oft einen neuen Titel, aber dieselben Zutaten (z. B. Brokkoli-Pasta 29.06./20.11.2026).
-    const twin = titles.get(slugify(recipe.title)) || sameIngredients(recipe, sources);
+    const sameTitle = titles.get(slugify(recipe.title));
+    const twin = (sameTitle && sameDish(recipe, sameTitle, sources) && sameTitle) || sameIngredients(recipe, sources);
     if (twin) entry.moeglichesDoppelVon = twin;
     sources.unshift(entry);
     known.add(id);

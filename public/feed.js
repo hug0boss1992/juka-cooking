@@ -30,11 +30,11 @@ for (const [index, tab] of tabs.entries()) {
 }
 document.querySelector('.feed-tabs').hidden = false;
 
-async function loadPosts(file) {
+async function loadPosts(file, key = 'posts') {
   try {
     const response = await fetch(file, { mode: 'same-origin', redirect: 'error', cache: 'no-cache' });
     if (!response.ok) return [];
-    const { posts } = await response.json();
+    const posts = (await response.json())[key];
     return Array.isArray(posts) ? posts : [];
   } catch {
     return [];
@@ -58,7 +58,8 @@ function renderPosts(panelId, posts, label, offset = 0) {
     const cover = document.createElement('div');
     const image = document.createElement('img');
     const title = document.createElement('h3');
-    link.href = post.permalink;
+    // Gibt es eine Rezeptseite zum Beitrag, führt die Kachel dorthin; das Video ist dort verlinkt.
+    link.href = post.recipe || post.permalink;
     cover.className = 'feed-cover';
     title.className = 'feed-title';
     title.textContent = post.titleOverride || post.title || `${label} ${offset + index + 1}`;
@@ -75,6 +76,12 @@ function renderPosts(panelId, posts, label, offset = 0) {
       const badge = document.createElement('span');
       badge.className = 'ad';
       badge.textContent = 'Anzeige';
+      cover.append(badge);
+    }
+    if (post.recipe) {
+      const badge = document.createElement('span');
+      badge.className = 'feed-recipe';
+      badge.textContent = 'Mit Rezept';
       cover.append(badge);
     }
     link.append(cover, title);
@@ -110,8 +117,23 @@ function mixedTikTokPosts(posts) {
   return selection;
 }
 
-loadPosts('./feed.json').then((posts) => {
-  const archive = posts.filter((post) => instagramPost.test(post?.permalink) && instagramImage.test(post.image));
+// Instagram-Kürzel → Rezeptseite. Fehlt die Liste, führen alle Kacheln wie bisher zu Instagram.
+function recipePages(recipes) {
+  const pages = new Map();
+  for (const recipe of recipes) {
+    if (!/^[\w-]+$/.test(recipe?.slug) || !Array.isArray(recipe.links)) continue;
+    for (const link of recipe.links) {
+      const code = instagramPost.exec(link)?.[1];
+      if (code && !pages.has(code)) pages.set(code, `rezepte/${recipe.slug}.html`);
+    }
+  }
+  return pages;
+}
+
+Promise.all([loadPosts('./feed.json'), loadPosts('./rezepte/rezepte.json', 'recipes')]).then(([posts, recipes]) => {
+  const pages = recipePages(recipes);
+  const archive = posts.filter((post) => instagramPost.test(post?.permalink) && instagramImage.test(post.image))
+    .map((post) => ({ ...post, recipe: pages.get(instagramPost.exec(post.permalink)[1]) }));
   const more = document.querySelector('.feed-more');
   const pageSize = 12;
   // Load the next pages automatically while scrolling until the whole archive is shown.

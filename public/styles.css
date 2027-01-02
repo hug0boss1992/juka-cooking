@@ -192,6 +192,7 @@ h1, h2 { font-family: var(--serif); }
 @media (prefers-reduced-motion: reduce) { .feed-item { animation: none; } }
 .feed-cover { position: relative; }
 .feed-cover .ad { position: absolute; inset: 0.5rem 0.5rem auto auto; }
+.feed-recipe { position: absolute; inset: auto auto 0.5rem 0.5rem; padding: 0.2rem 0.55rem; border-radius: 999px; background: var(--green); color: #fff; font-size: 0.75rem; font-weight: 700; }
 .feed-grid img { display: block; width: 100%; aspect-ratio: 4 / 5; background: #ede7da; object-fit: cover; }
 .feed-title { margin: 0; padding: 0.75rem clamp(0.55rem, 1.5vw, 1rem); overflow-wrap: anywhere; font-size: clamp(0.86rem, 2vw, 1.05rem); line-height: 1.35; }
 
